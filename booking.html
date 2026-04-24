@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - Luxe Beauty Salon & Spa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="advanced-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Booking Calendar Styles */
+        .booking-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .booking-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .booking-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .service-selector {
+            background: var(--text-light);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--soft-shadow);
+        }
+        
+        .calendar-container {
+            background: var(--text-light);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--soft-shadow);
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .calendar-nav {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .calendar-nav button {
+            background: var(--gold);
+            color: var(--text-dark);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .calendar-nav button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(225, 195, 0, 0.3);
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .calendar-day-header {
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary-dark);
+            padding: 1rem 0;
+        }
+        
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--light-pink);
+            position: relative;
+        }
+        
+        .calendar-day:hover {
+            background: var(--gold);
+            transform: scale(1.05);
+        }
+        
+        .calendar-day.available {
+            background: var(--soft-blush);
+            border: 2px solid var(--gold);
+        }
+        
+        .calendar-day.selected {
+            background: var(--gold);
+            color: var(--text-dark);
+            transform: scale(1.1);
+        }
+        
+        .calendar-day.booked {
+            background: var(--text-dark);
+            color: var(--text-light);
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .time-slot {
+            padding: 1rem;
+            background: var(--light-pink);
+            border: 2px solid transparent;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .time-slot:hover {
+            background: var(--gold);
+            border-color: var(--khaki-orange);
+            transform: translateY(-2px);
+        }
+        
+        .time-slot.selected {
+            background: var(--gold);
+            border-color: var(--khaki-orange);
+            transform: scale(1.05);
+        }
+        
+        .time-slot.booked {
+            background: var(--text-dark);
+            color: var(--text-light);
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .service-item {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: var(--light-pink);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .service-item:hover {
+            background: var(--soft-blush);
+            border-color: var(--gold);
+        }
+        
+        .service-item.selected {
+            background: var(--gold);
+            border-color: var(--khaki-orange);
+        }
+        
+        .service-price {
+            color: var(--gold);
+            font-weight: 600;
+            float: right;
+        }
+        
+        .booking-summary {
+            background: linear-gradient(135deg, var(--primary-dark), var(--accent-dark));
+            color: var(--text-light);
+            padding: 2rem;
+            border-radius: 20px;
+            margin-top: 2rem;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .summary-item:last-child {
+            border-bottom: none;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-top: 1rem;
+        }
+        
+        .booking-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .booking-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .calendar-grid {
+                gap: 0.25rem;
+            }
+            
+            .time-slots {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body class="page-transition">
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <h2>Luxe Beauty</h2>
+            </div>
+            <div class="loading-bar"></div>
+            <p>Preparing your booking experience...</p>
+        </div>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" class="nav-logo-link">
+                    <h2>Luxe Beauty</h2>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="gallery-enhanced.html" class="nav-link">Gallery</a></li>
+                <li><a href="team-enhanced.html" class="nav-link">Team</a></li>
+                <li><a href="booking.html" class="nav-link active">Booking</a></li>
+                <li><a href="virtual-tryon.html" class="nav-link">Virtual Try-On</a></li>
+                <li><a href="skin-analysis.html" class="nav-link">Skin Analysis</a></li>
+                <li><a href="loyalty.html" class="nav-link">Rewards</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Enhanced Floating Action Buttons -->
+    <div class="floating-actions">
+        <a href="https://wa.me/1234567890?text=Hi! I'd like to book an appointment" class="float-btn whatsapp" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <span>WhatsApp</span>
+        </a>
+        <a href="tel:+1234567890" class="float-btn call">
+            <i class="fas fa-phone"></i>
+            <span>Call Now</span>
+        </a>
+        <a href="#contact" class="float-btn book">
+            <i class="fas fa-calendar-check"></i>
+            <span>Book Now</span>
+        </a>
+    </div>
+
+    <!-- Booking Section -->
+    <section class="booking-section">
+        <div class="booking-container">
+            <div class="booking-header">
+                <h1 class="section-title">Book Your Appointment</h1>
+                <p>Select your preferred service, date, and time</p>
+            </div>
+
+            <div class="booking-grid">
+                <!-- Service Selector -->
+                <div class="service-selector">
+                    <h3>Select Service</h3>
+                    <div class="service-list">
+                        <div class="service-item" data-service="hair-styling" data-price="89">
+                            <h4>Hair Styling</h4>
+                            <span class="service-price">From $89</span>
+                            <p>Professional cuts, colors & styling</p>
+                        </div>
+                        <div class="service-item" data-service="skincare" data-price="129">
+                            <h4>Skincare & Facials</h4>
+                            <span class="service-price">From $129</span>
+                            <p>Luxury facial treatments</p>
+                        </div>
+                        <div class="service-item" data-service="bridal" data-price="599">
+                            <h4>Bridal Package</h4>
+                            <span class="service-price">From $599</span>
+                            <p>Complete bridal beauty</p>
+                        </div>
+                        <div class="service-item" data-service="spa" data-price="199">
+                            <h4>Spa & Relaxation</h4>
+                            <span class="service-price">From $199</span>
+                            <p>Luxurious spa treatments</p>
+                        </div>
+                        <div class="service-item" data-service="nails" data-price="59">
+                            <h4>Nail Art</h4>
+                            <span class="service-price">From $59</span>
+                            <p>Premium nail designs</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calendar -->
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <h3 id="current-month">November 2024</h3>
+                        <div class="calendar-nav">
+                            <button id="prev-month"><i class="fas fa-chevron-left"></i></button>
+                            <button id="next-month"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="calendar-grid" id="calendar-grid">
+                        <!-- Calendar will be generated by JavaScript -->
+                    </div>
+                    <div class="time-slots" id="time-slots">
+                        <!-- Time slots will be generated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Summary -->
+            <div class="booking-summary">
+                <h3>Booking Summary</h3>
+                <div class="summary-item">
+                    <span>Service:</span>
+                    <span id="summary-service">Not selected</span>
+                </div>
+                <div class="summary-item">
+                    <span>Date:</span>
+                    <span id="summary-date">Not selected</span>
+                </div>
+                <div class="summary-item">
+                    <span>Time:</span>
+                    <span id="summary-time">Not selected</span>
+                </div>
+                <div class="summary-item">
+                    <span>Duration:</span>
+                    <span id="summary-duration">Not selected</span>
+                </div>
+                <div class="summary-item">
+                    <span>Total:</span>
+                    <span id="summary-total">$0</span>
+                </div>
+            </div>
+
+            <!-- Booking Actions -->
+            <div class="booking-actions">
+                <button class="btn btn-secondary" onclick="clearSelection()">Clear Selection</button>
+                <button class="btn btn-primary" onclick="proceedToBooking()">Proceed to Booking</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Luxe Beauty Salon & Spa</h3>
+                    <p>Enhancing your natural beauty with premium care</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Beauty Street, Luxury District</p>
+                    <p><i class="fas fa-phone"></i> +1 (234) 567-890</p>
+                    <p><i class="fas fa-envelope"></i> info@luxebeauty.com</p>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Luxe Beauty Salon & Spa. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Booking Calendar JavaScript
+        let currentDate = new Date();
+        let selectedDate = null;
+        let selectedTime = null;
+        let selectedService = null;
+
+        // Service data
+        const services = {
+            'hair-styling': { name: 'Hair Styling', price: 89, duration: '60-90 min' },
+            'skincare': { name: 'Skincare & Facials', price: 129, duration: '60-120 min' },
+            'bridal': { name: 'Bridal Package', price: 599, duration: '180-240 min' },
+            'spa': { name: 'Spa & Relaxation', price: 199, duration: '60-90 min' },
+            'nails': { name: 'Nail Art', price: 59, duration: '45-60 min' }
+        };
+
+        // Initialize calendar
+        function initCalendar() {
+            renderCalendar();
+            renderTimeSlots();
+            setupEventListeners();
+        }
+
+        // Render calendar
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            
+            // Update month display
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                              'July', 'August', 'September', 'October', 'November', 'December'];
+            document.getElementById('current-month').textContent = `${monthNames[month]} ${year}`;
+            
+            // Clear calendar
+            const calendarGrid = document.getElementById('calendar-grid');
+            calendarGrid.innerHTML = '';
+            
+            // Add day headers
+            const dayHeaders = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            dayHeaders.forEach(day => {
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'calendar-day-header';
+                dayHeader.textContent = day;
+                calendarGrid.appendChild(dayHeader);
+            });
+            
+            // Add empty cells for days before month starts
+            for (let i = 0; i < firstDay; i++) {
+                const emptyDay = document.createElement('div');
+                calendarGrid.appendChild(emptyDay);
+            }
+            
+            // Add days of month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                dayElement.textContent = day;
+                
+                // Check if day is available (random availability for demo)
+                const isAvailable = Math.random() > 0.3;
+                if (isAvailable) {
+                    dayElement.classList.add('available');
+                } else {
+                    dayElement.classList.add('booked');
+                }
+                
+                // Check if day is in the past
+                const dateToCheck = new Date(year, month, day);
+                if (dateToCheck < new Date().setHours(0, 0, 0, 0)) {
+                    dayElement.classList.add('booked');
+                }
+                
+                dayElement.addEventListener('click', () => selectDate(year, month, day));
+                calendarGrid.appendChild(dayElement);
+            }
+        }
+
+        // Render time slots
+        function renderTimeSlots() {
+            const timeSlotsContainer = document.getElementById('time-slots');
+            timeSlotsContainer.innerHTML = '';
+            
+            const timeSlots = [
+                '9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM',
+                '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM', '6:00 PM'
+            ];
+            
+            timeSlots.forEach(time => {
+                const timeSlot = document.createElement('div');
+                timeSlot.className = 'time-slot';
+                timeSlot.textContent = time;
+                
+                // Random availability for demo
+                const isAvailable = Math.random() > 0.4;
+                if (!isAvailable) {
+                    timeSlot.classList.add('booked');
+                }
+                
+                timeSlot.addEventListener('click', () => selectTime(time, timeSlot));
+                timeSlotsContainer.appendChild(timeSlot);
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Service selection
+            document.querySelectorAll('.service-item').forEach(item => {
+                item.addEventListener('click', () => selectService(item));
+            });
+            
+            // Calendar navigation
+            document.getElementById('prev-month').addEventListener('click', () => {
+                currentDate.setMonth(currentDate.getMonth() - 1);
+                renderCalendar();
+            });
+            
+            document.getElementById('next-month').addEventListener('click', () => {
+                currentDate.setMonth(currentDate.getMonth() + 1);
+                renderCalendar();
+            });
+        }
+
+        // Select service
+        function selectService(element) {
+            document.querySelectorAll('.service-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            
+            selectedService = element.dataset.service;
+            updateSummary();
+        }
+
+        // Select date
+        function selectDate(year, month, day) {
+            const dateElement = event.target;
+            
+            // Check if date is available
+            if (dateElement.classList.contains('booked')) {
+                return;
+            }
+            
+            // Remove previous selection
+            document.querySelectorAll('.calendar-day').forEach(day => {
+                day.classList.remove('selected');
+            });
+            
+            // Add selection to clicked date
+            dateElement.classList.add('selected');
+            
+            selectedDate = new Date(year, month, day);
+            updateSummary();
+        }
+
+        // Select time
+        function selectTime(time, element) {
+            // Check if time slot is available
+            if (element.classList.contains('booked')) {
+                return;
+            }
+            
+            // Remove previous selection
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.classList.remove('selected');
+            });
+            
+            // Add selection to clicked time slot
+            element.classList.add('selected');
+            
+            selectedTime = time;
+            updateSummary();
+        }
+
+        // Update booking summary
+        function updateSummary() {
+            const service = services[selectedService];
+            
+            document.getElementById('summary-service').textContent = 
+                service ? service.name : 'Not selected';
+            
+            document.getElementById('summary-date').textContent = 
+                selectedDate ? selectedDate.toLocaleDateString() : 'Not selected';
+            
+            document.getElementById('summary-time').textContent = 
+                selectedTime || 'Not selected';
+            
+            document.getElementById('summary-duration').textContent = 
+                service ? service.duration : 'Not selected';
+            
+            document.getElementById('summary-total').textContent = 
+                service ? `$${service.price}` : '$0';
+        }
+
+        // Clear selection
+        function clearSelection() {
+            selectedService = null;
+            selectedDate = null;
+            selectedTime = null;
+            
+            document.querySelectorAll('.service-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            
+            document.querySelectorAll('.calendar-day').forEach(day => {
+                day.classList.remove('selected');
+            });
+            
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.classList.remove('selected');
+            });
+            
+            updateSummary();
+        }
+
+        // Proceed to booking
+        function proceedToBooking() {
+            if (!selectedService || !selectedDate || !selectedTime) {
+                alert('Please select service, date, and time');
+                return;
+            }
+            
+            const service = services[selectedService];
+            const bookingDetails = {
+                service: service.name,
+                date: selectedDate.toLocaleDateString(),
+                time: selectedTime,
+                duration: service.duration,
+                price: service.price
+            };
+            
+            // Here you would normally send this to your backend
+            console.log('Booking details:', bookingDetails);
+            
+            // Show confirmation
+            alert(`Booking confirmed!\n\nService: ${bookingDetails.service}\nDate: ${bookingDetails.date}\nTime: ${bookingDetails.time}\nDuration: ${bookingDetails.duration}\nPrice: $${bookingDetails.price}\n\nWe'll send you a confirmation message shortly.`);
+            
+            // Redirect to confirmation page or show success message
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 2000);
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', initCalendar);
+
+        // Hide loading screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelector('.loading-screen').classList.add('hidden');
+            }, 1500);
+        });
+    </script>
+    <script src="script.js"></script>
+    <script src="advanced-script.js"></script>
+</body>
+</html>

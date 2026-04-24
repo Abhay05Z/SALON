@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Hair Try-On - Luxe Beauty Salon & Spa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="advanced-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Virtual Try-On Styles */
+        .tryon-hero {
+            min-height: 60vh;
+            background: linear-gradient(135deg, var(--primary-dark), var(--accent-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tryon-hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(225, 195, 0, 0.3);
+        }
+
+        .tryon-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .tryon-workspace {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Upload Section */
+        .upload-section {
+            background: var(--text-light);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--soft-shadow);
+        }
+
+        .upload-area {
+            border: 3px dashed var(--gold);
+            border-radius: 15px;
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--light-pink);
+        }
+
+        .upload-area:hover {
+            background: var(--soft-blush);
+            border-color: var(--khaki-orange);
+            transform: translateY(-2px);
+        }
+
+        .upload-area.dragover {
+            background: var(--gold);
+            color: var(--text-dark);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .upload-text {
+            color: var(--primary-dark);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .upload-hint {
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .preview-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        /* Canvas Section */
+        .canvas-section {
+            background: var(--text-light);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--soft-shadow);
+            position: relative;
+        }
+
+        .canvas-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            background: var(--light-pink);
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #tryonCanvas {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 10px;
+        }
+
+        .canvas-placeholder {
+            text-align: center;
+            color: var(--text-dark);
+            opacity: 0.6;
+        }
+
+        .canvas-placeholder i {
+            font-size: 4rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .canvas-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .canvas-btn {
+            padding: 10px 20px;
+            background: var(--gold);
+            color: var(--text-dark);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .canvas-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(225, 195, 0, 0.3);
+        }
+
+        .canvas-btn.secondary {
+            background: var(--light-pink);
+            color: var(--primary-dark);
+        }
+
+        /* Hairstyles Section */
+        .styles-section {
+            background: var(--text-light);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--soft-shadow);
+        }
+
+        .styles-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .style-item {
+            background: var(--light-pink);
+            border-radius: 15px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            text-align: center;
+        }
+
+        .style-item:hover {
+            background: var(--soft-blush);
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .style-item.selected {
+            background: var(--gold);
+            color: var(--text-dark);
+            border-color: var(--khaki-orange);
+        }
+
+        .style-image {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .style-name {
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .style-item.selected .style-name {
+            color: var(--text-dark);
+        }
+
+        .style-duration {
+            font-size: 0.8rem;
+            color: var(--text-dark);
+            opacity: 0.8;
+        }
+
+        .style-item.selected .style-duration {
+            color: var(--text-dark);
+        }
+
+        /* Color Palette */
+        .color-palette {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+
+        .color-option.selected {
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(225, 195, 0, 0.5);
+        }
+
+        /* Adjustment Controls */
+        .adjustment-controls {
+            background: var(--text-light);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--soft-shadow);
+        }
+
+        .slider-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            color: var(--primary-dark);
+            font-weight: 500;
+        }
+
+        .slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: var(--light-pink);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gold);
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(225, 195, 0, 0.3);
+        }
+        
+        .slider::-moz-range-thumb {
+            -moz-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gold);
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(225, 195, 0, 0.3);
+        }
+
+        /* Action Section */
+        .action-section {
+            background: linear-gradient(135deg, var(--primary-dark), var(--accent-dark));
+            color: var(--text-light);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 12px 30px;
+            background: var(--gold);
+            color: var(--text-dark);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(225, 195, 0, 0.4);
+        }
+
+        .action-btn.secondary {
+            background: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--text-light);
+        }
+
+        .action-btn.secondary:hover {
+            background: var(--text-light);
+            color: var(--primary-dark);
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .loading-content {
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 1024px) {
+            .tryon-workspace {
+                grid-template-columns: 1fr;
+            }
+            
+            .styles-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .styles-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .color-palette {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body class="page-transition">
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <h2>Luxe Beauty</h2>
+            </div>
+            <div class="loading-bar"></div>
+            <p>Preparing your virtual try-on experience...</p>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Processing your image...</p>
+        </div>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" class="nav-logo-link">
+                    <h2>Luxe Beauty</h2>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="gallery-enhanced.html" class="nav-link">Gallery</a></li>
+                <li><a href="team-enhanced.html" class="nav-link">Team</a></li>
+                <li><a href="booking.html" class="nav-link">Booking</a></li>
+                <li><a href="virtual-tryon.html" class="nav-link active">Virtual Try-On</a></li>
+                <li><a href="skin-analysis.html" class="nav-link">Skin Analysis</a></li>
+                <li><a href="loyalty.html" class="nav-link">Rewards</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Enhanced Floating Action Buttons -->
+    <div class="floating-actions">
+        <a href="https://wa.me/1234567890?text=Hi! I tried the virtual hair try-on and I'd like to book an appointment" class="float-btn whatsapp" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <span>WhatsApp</span>
+        </a>
+        <a href="tel:+1234567890" class="float-btn call">
+            <i class="fas fa-phone"></i>
+            <span>Call Now</span>
+        </a>
+        <a href="booking.html" class="float-btn book">
+            <i class="fas fa-calendar-check"></i>
+            <span>Book Now</span>
+        </a>
+    </div>
+
+    <!-- Virtual Try-On Hero -->
+    <section class="tryon-hero">
+        <div class="hero-content">
+            <h1>Virtual Hair Try-On</h1>
+            <p>Discover your perfect look with our AI-powered virtual makeover</p>
+        </div>
+    </section>
+
+    <!-- Main Try-On Workspace -->
+    <section class="tryon-workspace">
+        <div class="tryon-container">
+            <div class="tryon-workspace">
+                <!-- Upload Section -->
+                <div class="upload-section">
+                    <h3>Upload Your Photo</h3>
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                        <div class="upload-text">Click to upload or drag & drop</div>
+                        <div class="upload-hint">Support: JPG, PNG (Max 5MB)</div>
+                        <input type="file" id="fileInput" accept="image/*">
+                    </div>
+                    <img id="previewImage" class="preview-image" style="display: none;">
+                    
+                    <div style="margin-top: 2rem;">
+                        <h4>Photo Guidelines</h4>
+                        <ul style="color: var(--text-dark); font-size: 0.9rem; padding-left: 1.5rem;">
+                            <li>Front-facing photo</li>
+                            <li>Good lighting</li>
+                            <li>Hair pulled back</li>
+                            <li>Neutral expression</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Canvas Section -->
+                <div class="canvas-section">
+                    <h3>Virtual Preview</h3>
+                    <div class="canvas-container">
+                        <canvas id="tryonCanvas" style="display: none;"></canvas>
+                        <div class="canvas-placeholder" id="canvasPlaceholder">
+                            <i class="fas fa-magic"></i>
+                            <p>Upload your photo to start trying on hairstyles</p>
+                        </div>
+                    </div>
+                    <div class="canvas-controls">
+                        <button class="canvas-btn" onclick="resetCanvas()" style="display: none;" id="resetBtn">
+                            <i class="fas fa-undo"></i> Reset
+                        </button>
+                        <button class="canvas-btn secondary" onclick="flipImage()" style="display: none;" id="flipBtn">
+                            <i class="fas fa-arrows-alt-h"></i> Flip
+                        </button>
+                        <button class="canvas-btn" onclick="saveImage()" style="display: none;" id="saveBtn">
+                            <i class="fas fa-download"></i> Save
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hairstyles Section -->
+                <div class="styles-section">
+                    <h3>Choose Hairstyle</h3>
+                    <div class="styles-grid">
+                        <div class="style-item" data-style="short-bob">
+                            <img src="https://images.unsplash.com/photo-1560069002-3cde9158a0a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Short Bob" class="style-image">
+                            <div class="style-name">Short Bob</div>
+                            <div class="style-duration">30 min</div>
+                        </div>
+                        <div class="style-item" data-style="long-waves">
+                            <img src="https://images.unsplash.com/photo-1567758336236-1cc6b0e27479?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Long Waves" class="style-image">
+                            <div class="style-name">Long Waves</div>
+                            <div class="style-duration">60 min</div>
+                        </div>
+                        <div class="style-item" data-style="pixie-cut">
+                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Pixie Cut" class="style-image">
+                            <div class="style-name">Pixie Cut</div>
+                            <div class="style-duration">25 min</div>
+                        </div>
+                        <div class="style-item" data-style="layers">
+                            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Layers" class="style-image">
+                            <div class="style-name">Layers</div>
+                            <div class="style-duration">45 min</div>
+                        </div>
+                        <div class="style-item" data-style="braids">
+                            <img src="https://images.unsplash.com/photo-1596462502268-27953e9e78d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Braids" class="style-image">
+                            <div class="style-name">Braids</div>
+                            <div class="style-duration">90 min</div>
+                        </div>
+                        <div class="style-item" data-style="curly-bob">
+                            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Curly Bob" class="style-image">
+                            <div class="style-name">Curly Bob</div>
+                            <div class="style-duration">40 min</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Color Palette -->
+                    <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Hair Color</h4>
+                    <div class="color-palette">
+                        <div class="color-option" data-color="#2C1810" style="background: #2C1810;"></div>
+                        <div class="color-option" data-color="#4A2C2A" style="background: #4A2C2A;"></div>
+                        <div class="color-option" data-color="#6B4423" style="background: #6B4423;"></div>
+                        <div class="color-option" data-color="#8B5A3C" style="background: #8B5A3C;"></div>
+                        <div class="color-option" data-color="#A0522D" style="background: #A0522D;"></div>
+                        <div class="color-option" data-color="#CD853F" style="background: #CD853F;"></div>
+                        <div class="color-option" data-color="#DEB887" style="background: #DEB887;"></div>
+                        <div class="color-option" data-color="#F4E4C1" style="background: #F4E4C1;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Adjustment Controls -->
+    <section class="adjustment-controls">
+        <div class="tryon-container">
+            <h3>Adjust Your Look</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                <div class="slider-group">
+                    <div class="slider-label">
+                        <span>Size</span>
+                        <span id="sizeValue">50%</span>
+                    </div>
+                    <input type="range" class="slider" id="sizeSlider" min="0" max="100" value="50">
+                </div>
+                <div class="slider-group">
+                    <div class="slider-label">
+                        <span>Opacity</span>
+                        <span id="opacityValue">80%</span>
+                    </div>
+                    <input type="range" class="slider" id="opacitySlider" min="0" max="100" value="80">
+                </div>
+                <div class="slider-group">
+                    <div class="slider-label">
+                        <span>Position X</span>
+                        <span id="posXValue">50%</span>
+                    </div>
+                    <input type="range" class="slider" id="posXSlider" min="0" max="100" value="50">
+                </div>
+                <div class="slider-group">
+                    <div class="slider-label">
+                        <span>Position Y</span>
+                        <span id="posYValue">30%</span>
+                    </div>
+                    <input type="range" class="slider" id="posYSlider" min="0" max="100" value="30">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Action Section -->
+    <section class="action-section">
+        <div class="tryon-container">
+            <h3>Love Your New Look?</h3>
+            <p>Book an appointment with our expert stylists to bring your virtual look to life!</p>
+            <div class="action-buttons">
+                <button class="action-btn" onclick="bookAppointment()">
+                    <i class="fas fa-calendar-check"></i> Book Appointment
+                </button>
+                <button class="action-btn secondary" onclick="shareLook()">
+                    <i class="fas fa-share-alt"></i> Share Look
+                </button>
+                <button class="action-btn secondary" onclick="saveToGallery()">
+                    <i class="fas fa-heart"></i> Save to Gallery
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Luxe Beauty Salon & Spa</h3>
+                    <p>Enhancing your natural beauty with premium care</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="gallery-enhanced.html">Gallery</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Beauty Street, Luxury District</p>
+                    <p><i class="fas fa-phone"></i> +1 (234) 567-890</p>
+                    <p><i class="fas fa-envelope"></i> info@luxebeauty.com</p>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Luxe Beauty Salon & Spa. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Virtual Try-On JavaScript
+        let uploadedImage = null;
+        let selectedStyle = null;
+        let selectedColor = '#2C1810';
+        let canvas = null;
+        let ctx = null;
+        let hairstyleImage = null;
+
+        // Initialize try-on system
+        function initTryOn() {
+            canvas = document.getElementById('tryonCanvas');
+            ctx = canvas.getContext('2d');
+            
+            setupUploadArea();
+            setupStyleSelection();
+            setupColorSelection();
+            setupSliders();
+        }
+
+        // Setup upload area
+        function setupUploadArea() {
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            
+            uploadArea.addEventListener('click', () => fileInput.click());
+            
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            });
+            
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('dragover');
+            });
+            
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    handleFileUpload(files[0]);
+                }
+            });
+            
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    handleFileUpload(e.target.files[0]);
+                }
+            });
+        }
+
+        // Handle file upload
+        function handleFileUpload(file) {
+            if (!file.type.startsWith('image/')) {
+                alert('Please upload an image file');
+                return;
+            }
+            
+            if (file.size > 5 * 1024 * 1024) {
+                alert('File size must be less than 5MB');
+                return;
+            }
+            
+            showLoading(true);
+            
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                uploadedImage = new Image();
+                uploadedImage.onload = () => {
+                    displayUploadedImage(e.target.result);
+                    initializeCanvas();
+                    showLoading(false);
+                };
+                uploadedImage.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Display uploaded image
+        function displayUploadedImage(src) {
+            const previewImage = document.getElementById('previewImage');
+            previewImage.src = src;
+            previewImage.style.display = 'block';
+        }
+
+        // Initialize canvas
+        function initializeCanvas() {
+            const canvasPlaceholder = document.getElementById('canvasPlaceholder');
+            canvasPlaceholder.style.display = 'none';
+            canvas.style.display = 'block';
+            
+            // Set canvas size
+            canvas.width = 600;
+            canvas.height = 600;
+            
+            // Enable control buttons
+            document.getElementById('resetBtn').style.display = 'inline-block';
+            document.getElementById('flipBtn').style.display = 'inline-block';
+            document.getElementById('saveBtn').style.display = 'inline-block';
+            
+            drawCanvas();
+        }
+
+        // Draw on canvas
+        function drawCanvas() {
+            if (!uploadedImage || !canvas) return;
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw uploaded image
+            const scale = Math.min(canvas.width / uploadedImage.width, canvas.height / uploadedImage.height);
+            const x = (canvas.width - uploadedImage.width * scale) / 2;
+            const y = (canvas.height - uploadedImage.height * scale) / 2;
+            
+            ctx.drawImage(uploadedImage, x, y, uploadedImage.width * scale, uploadedImage.height * scale);
+            
+            // Draw hairstyle if selected
+            if (selectedStyle && hairstyleImage) {
+                drawHairstyle();
+            }
+        }
+
+        // Draw hairstyle
+        function drawHairstyle() {
+            if (!hairstyleImage) return;
+            
+            const size = document.getElementById('sizeSlider').value / 100;
+            const opacity = document.getElementById('opacitySlider').value / 100;
+            const posX = (document.getElementById('posXSlider').value / 100) * canvas.width;
+            const posY = (document.getElementById('posYSlider').value / 100) * canvas.height;
+            
+            ctx.save();
+            ctx.globalAlpha = opacity;
+            
+            const width = hairstyleImage.width * size;
+            const height = hairstyleImage.height * size;
+            
+            ctx.drawImage(hairstyleImage, posX - width/2, posY - height/2, width, height);
+            ctx.restore();
+        }
+
+        // Setup style selection
+        function setupStyleSelection() {
+            const styleItems = document.querySelectorAll('.style-item');
+            
+            styleItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    // Remove previous selection
+                    styleItems.forEach(i => i.classList.remove('selected'));
+                    
+                    // Add selection to clicked item
+                    item.classList.add('selected');
+                    
+                    // Load hairstyle image
+                    selectedStyle = item.dataset.style;
+                    loadHairstyleImage(item.querySelector('.style-image').src);
+                });
+            });
+        }
+
+        // Load hairstyle image
+        function loadHairstyleImage(src) {
+            hairstyleImage = new Image();
+            hairstyleImage.onload = () => {
+                drawCanvas();
+            };
+            hairstyleImage.src = src;
+        }
+
+        // Setup color selection
+        function setupColorSelection() {
+            const colorOptions = document.querySelectorAll('.color-option');
+            
+            colorOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    // Remove previous selection
+                    colorOptions.forEach(o => o.classList.remove('selected'));
+                    
+                    // Add selection to clicked option
+                    option.classList.add('selected');
+                    
+                    // Update selected color
+                    selectedColor = option.dataset.color;
+                    
+                    // Apply color filter to hairstyle
+                    applyColorFilter();
+                });
+            });
+        }
+
+        // Apply color filter
+        function applyColorFilter() {
+            if (!hairstyleImage) return;
+            
+            // This is a simplified color application
+            // In a real implementation, you'd use more sophisticated image processing
+            drawCanvas();
+        }
+
+        // Setup sliders
+        function setupSliders() {
+            const sliders = [
+                { id: 'sizeSlider', valueId: 'sizeValue', suffix: '%' },
+                { id: 'opacitySlider', valueId: 'opacityValue', suffix: '%' },
+                { id: 'posXSlider', valueId: 'posXValue', suffix: '%' },
+                { id: 'posYSlider', valueId: 'posYValue', suffix: '%' }
+            ];
+            
+            sliders.forEach(slider => {
+                const input = document.getElementById(slider.id);
+                const value = document.getElementById(slider.valueId);
+                
+                input.addEventListener('input', () => {
+                    value.textContent = input.value + slider.suffix;
+                    drawCanvas();
+                });
+            });
+        }
+
+        // Reset canvas
+        function resetCanvas() {
+            // Reset sliders
+            document.getElementById('sizeSlider').value = 50;
+            document.getElementById('opacitySlider').value = 80;
+            document.getElementById('posXSlider').value = 50;
+            document.getElementById('posYSlider').value = 30;
+            
+            // Update displays
+            document.getElementById('sizeValue').textContent = '50%';
+            document.getElementById('opacityValue').textContent = '80%';
+            document.getElementById('posXValue').textContent = '50%';
+            document.getElementById('posYValue').textContent = '30%';
+            
+            drawCanvas();
+        }
+
+        // Flip image
+        function flipImage() {
+            if (!uploadedImage) return;
+            
+            ctx.save();
+            ctx.scale(-1, 1);
+            ctx.drawImage(canvas, -canvas.width, 0);
+            ctx.restore();
+        }
+
+        // Save image
+        function saveImage() {
+            const link = document.createElement('a');
+            link.download = 'luxe-beauty-virtual-tryon.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+
+        // Book appointment
+        function bookAppointment() {
+            // Save current look to localStorage
+            if (canvas) {
+                const imageData = canvas.toDataURL();
+                localStorage.setItem('virtualLook', imageData);
+                localStorage.setItem('selectedStyle', selectedStyle);
+                localStorage.setItem('selectedColor', selectedColor);
+            }
+            
+            // Redirect to booking page
+            window.location.href = 'booking.html';
+        }
+
+        // Share look
+        function shareLook() {
+            if (navigator.share && canvas) {
+                canvas.toBlob(blob => {
+                    const file = new File([blob], 'virtual-look.png', { type: 'image/png' });
+                    navigator.share({
+                        title: 'My Virtual Look from Luxe Beauty',
+                        text: 'Check out my new hairstyle from Luxe Beauty Salon & Spa!',
+                        files: [file]
+                    });
+                });
+            } else {
+                // Fallback - save image and show message
+                saveImage();
+                alert('Image saved! You can share it manually.');
+            }
+        }
+
+        // Save to gallery
+        function saveToGallery() {
+            if (!canvas) return;
+            
+            const imageData = canvas.toDataURL();
+            const gallery = JSON.parse(localStorage.getItem('virtualGallery') || '[]');
+            
+            gallery.push({
+                id: Date.now(),
+                image: imageData,
+                style: selectedStyle,
+                color: selectedColor,
+                date: new Date().toISOString()
+            });
+            
+            localStorage.setItem('virtualGallery', JSON.stringify(gallery));
+            alert('Look saved to your gallery!');
+        }
+
+        // Show/hide loading
+        function showLoading(show) {
+            const overlay = document.getElementById('loadingOverlay');
+            overlay.classList.toggle('active', show);
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', initTryOn);
+
+        // Hide loading screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelector('.loading-screen').classList.add('hidden');
+            }, 1500);
+        });
+    </script>
+    <script src="script.js"></script>
+    <script src="advanced-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Services - Luxe Beauty Salon & Spa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="advanced-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="page-transition">
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <h2>Luxe Beauty</h2>
+            </div>
+            <div class="loading-bar"></div>
+            <p>Preparing your beauty experience...</p>
+        </div>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" class="nav-logo-link">
+                    <h2>Luxe Beauty</h2>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="services.html" class="nav-link active">Services</a></li>
+                <li><a href="gallery-enhanced.html" class="nav-link">Gallery</a></li>
+                <li><a href="team-enhanced.html" class="nav-link">Team</a></li>
+                <li><a href="booking.html" class="nav-link">Booking</a></li>
+                <li><a href="virtual-tryon.html" class="nav-link">Virtual Try-On</a></li>
+                <li><a href="skin-analysis.html" class="nav-link">Skin Analysis</a></li>
+                <li><a href="loyalty.html" class="nav-link">Rewards</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Enhanced Floating Action Buttons -->
+    <div class="floating-actions">
+        <a href="https://wa.me/1234567890?text=Hi! I'd like to book an appointment" class="float-btn whatsapp" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <span>WhatsApp</span>
+        </a>
+        <a href="tel:+1234567890" class="float-btn call">
+            <i class="fas fa-phone"></i>
+            <span>Call Now</span>
+        </a>
+        <a href="contact.html#booking" class="float-btn book">
+            <i class="fas fa-calendar-check"></i>
+            <span>Book Now</span>
+        </a>
+    </div>
+
+    <!-- Hero Section with 3D Parallax -->
+    <section class="services-hero">
+        <div class="hero-3d-bg">
+            <div class="floating-element elem-1"></div>
+            <div class="floating-element elem-2"></div>
+            <div class="floating-element elem-3"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="glitch-text">Premium Services</h1>
+            <p class="hero-subtitle">Transform your beauty with our exclusive treatments</p>
+            <div class="service-filters">
+                <button class="filter-btn active" data-filter="all">All Services</button>
+                <button class="filter-btn" data-filter="hair">Hair</button>
+                <button class="filter-btn" data-filter="skin">Skin</button>
+                <button class="filter-btn" data-filter="bridal">Bridal</button>
+                <button class="filter-btn" data-filter="spa">Spa</button>
+                <button class="filter-btn" data-filter="nails">Nails</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advanced Services Grid -->
+    <section class="services-advanced">
+        <div class="container">
+            <div class="services-3d-grid">
+                <!-- Hair Services -->
+                <div class="service-item-3d" data-category="hair">
+                    <div class="service-card-3d">
+                        <div class="service-front" style="background-image: url('https://images.unsplash.com/photo-1567758336236-1cc6b0e27479?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80'); background-size: cover; background-position: center; position: relative;">
+                            <div class="service-overlay-gradient"></div>
+                            <div class="service-icon-3d">
+                                <i class="fas fa-cut"></i>
+                            </div>
+                            <h3>Hair Styling</h3>
+                            <p>Professional cuts & colors</p>
+                            <div class="service-price">From $89</div>
+                        </div>
+                        <div class="service-back">
+                            <h3>Premium Hair Services</h3>
+                            <div class="service-duration">
+                                <i class="fas fa-clock"></i> 60-180 min sessions
+                            </div>
+                            <ul>
+                                <li>Precision Haircut & Styling</li>
+                                <li>Full Head Color & Root Touch-up</li>
+                                <li>Highlights & Balayage Ombré</li>
+                                <li>Keratin & Brazilian Treatment</li>
+                                <li>Luxury Hair Spa & Scalp Treatment</li>
+                                <li>Extensions & Hairpieces</li>
+                            </ul>
+                            <div class="service-benefits">
+                                <div class="benefit-item">
+                                    <i class="fas fa-award"></i>
+                                    <span>Premium Products</span>
+                                </div>
+                                <div class="benefit-item">
+                                    <i class="fas fa-user-graduate"></i>
+                                    <span>Expert Stylists</span>
+                                </div>
+                            </div>
+                            <div class="service-actions">
+                                <a href="contact.html#booking" class="btn-3d">Book Now</a>
+                                <a href="tel:+1234567890" class="btn-3d secondary">Call</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skin Care -->
+                <div class="service-item-3d" data-category="skin">
+                    <div class="service-card-3d">
+                        <div class="service-front" style="background-image: url('https://images.unsplash.com/photo-1570172619644-dfd80ed5a5c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80'); background-size: cover; background-position: center; position: relative;">
+                            <div class="service-overlay-gradient"></div>
+                            <div class="service-icon-3d">
+                                <i class="fas fa-spa"></i>
+                            </div>
+                            <h3>Skincare</h3>
+                            <p>Luxury facial treatments</p>
+                            <div class="service-price">From $129</div>
+                        </div>
+                        <div class="service-back">
+                            <h3>Skin Treatments</h3>
+                            <ul>
+                                <li>Hydrafacial</li>
+                                <li>Anti-aging Facial</li>
+                                <li>Chemical Peel</li>
+                                <li>LED Therapy</li>
+                                <li>Microdermabrasion</li>
+                            </ul>
+                            <div class="service-actions">
+                                <a href="contact.html#booking" class="btn-3d">Book Now</a>
+                                <a href="tel:+1234567890" class="btn-3d secondary">Call</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bridal -->
+                <div class="service-item-3d featured" data-category="bridal">
+                    <div class="service-card-3d">
+                        <div class="service-front" style="background-image: url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80'); background-size: cover; background-position: center; position: relative;">
+                            <div class="service-overlay-gradient"></div>
+                            <div class="featured-badge">Premium</div>
+                            <div class="service-icon-3d">
+                                <i class="fas fa-ring"></i>
+                            </div>
+                            <h3>Bridal Package</h3>
+                            <p>Complete bridal beauty</p>
+                            <div class="service-price">From $599</div>
+                        </div>
+                        <div class="service-back">
+                            <h3>Bridal Services</h3>
+                            <ul>
+                                <li>Trial Makeup Session</li>
+                                <li>Wedding Day Makeup</li>
+                                <li>Hair Styling</li>
+                                <li>Pre-bridal Skincare</li>
+                                <li>Emergency Touch-up Kit</li>
+                            </ul>
+                            <div class="service-actions">
+                                <a href="contact.html#booking" class="btn-3d">Book Now</a>
+                                <a href="https://wa.me/1234567890?text=Hi! I'm interested in the bridal package" class="btn-3d whatsapp">WhatsApp</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spa -->
+                <div class="service-item-3d" data-category="spa">
+                    <div class="service-card-3d">
+                        <div class="service-front" style="background-image: url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80'); background-size: cover; background-position: center; position: relative;">
+                            <div class="service-overlay-gradient"></div>
+                            <div class="service-icon-3d">
+                                <i class="fas fa-om"></i>
+                            </div>
+                            <h3>Spa & Relaxation</h3>
+                            <p>Luxurious spa treatments</p>
+                            <div class="service-price">From $199</div>
+                        </div>
+                        <div class="service-back">
+                            <h3>Spa Services</h3>
+                            <ul>
+                                <li>Full Body Massage</li>
+                                <li>Aromatherapy</li>
+                                <li>Hot Stone Therapy</li>
+                                <li>Detox Body Wrap</li>
+                                <li>Couples Massage</li>
+                            </ul>
+                            <div class="service-actions">
+                                <a href="contact.html#booking" class="btn-3d">Book Now</a>
+                                <a href="tel:+1234567890" class="btn-3d secondary">Call</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nails -->
+                <div class="service-item-3d" data-category="nails">
+                    <div class="service-card-3d">
+                        <div class="service-front" style="background-image: url('https://images.unsplash.com/photo-1611090454935-394e3e78af2c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80'); background-size: cover; background-position: center; position: relative;">
+                            <div class="service-overlay-gradient"></div>
+                            <div class="service-icon-3d">
+                                <i class="fas fa-hand-sparkles"></i>
+                            </div>
+                            <h3>Nail Art</h3>
+                            <p>Premium nail designs</p>
+                            <div class="service-price">From $59</div>
+                        </div>
+                        <div class="service-back">
+                            <h3>Nail Services</h3>
+                            <ul>
+                                <li>Gel Manicure</li>
+                                <li>Pedicure Spa</li>
+                                <li>Nail Art Design</li>
+                                <li>Acrylic Extensions</li>
+                                <li>Nail Strengthening</li>
+                            </ul>
+                            <div class="service-actions">
+                                <a href="contact.html#booking" class="btn-3d">Book Now</a>
+                                <a href="tel:+1234567890" class="btn-3d secondary">Call</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Treatments -->
+                <div class="service-item-3d" data-category="skin">
+                    <div class="service-card-3d">
+                        <div class="service-front" style="background-image: url('https://images.unsplash.com/photo-1570172619644-dfd80ed5a5c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80'); background-size: cover; background-position: center; position: relative;">
+                            <div class="service-overlay-gradient"></div>
+                            <div class="service-icon-3d">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h3>Advanced Treatments</h3>
+                            <p>Cutting-edge beauty tech</p>
+                            <div class="service-price">From $299</div>
+                        </div>
+                        <div class="service-back">
+                            <h3>Advanced Services</h3>
+                            <ul>
+                                <li>Laser Hair Removal</li>
+                                <li>Microneedling</li>
+                                <li>PRP Therapy</li>
+                                <li>Fractional CO2</li>
+                                <li>HIFU Treatment</li>
+                            </ul>
+                            <div class="service-actions">
+                                <a href="contact.html#booking" class="btn-3d">Book Now</a>
+                                <a href="https://wa.me/1234567890?text=Hi! I'd like to know more about advanced treatments" class="btn-3d whatsapp">WhatsApp</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Process Timeline -->
+    <section class="service-process">
+        <div class="container">
+            <h2 class="section-title">Our Beauty Process</h2>
+            <div class="process-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>1. Consultation</h3>
+                        <p>Personalized beauty assessment and goal setting</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>2. Customization</h3>
+                        <p>Tailored treatment plan for your unique needs</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>3. Transformation</h3>
+                        <p>Luxury treatment by certified experts</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>4. Aftercare</h3>
+                        <p>Ongoing support and maintenance guidance</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section class="special-offers">
+        <div class="container">
+            <h2 class="section-title">Limited Time Offers</h2>
+            <div class="offers-grid">
+                <div class="offer-card pulse-animation">
+                    <div class="offer-badge">-30% OFF</div>
+                    <h3>First Time Client</h3>
+                    <p>Get 30% off on your first service</p>
+                    <div class="offer-code">LUXE30</div>
+                    <a href="contact.html#booking" class="btn-3d">Claim Offer</a>
+                </div>
+                <div class="offer-card pulse-animation">
+                    <div class="offer-badge">-20% OFF</div>
+                    <h3>Bridal Package</h3>
+                    <p>Book 3 months in advance and save</p>
+                    <div class="offer-code">BRIDE20</div>
+                    <a href="contact.html#booking" class="btn-3d">Book Now</a>
+                </div>
+                <div class="offer-card pulse-animation">
+                    <div class="offer-badge">FREE</div>
+                    <h3>Group Booking</h3>
+                    <p>Free service for groups of 5+</p>
+                    <div class="offer-code">GROUP5</div>
+                    <a href="tel:+1234567890" class="btn-3d">Call Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Luxe Beauty Salon & Spa</h3>
+                    <p>Enhancing your natural beauty with premium care</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Beauty Street, Luxury District</p>
+                    <p><i class="fas fa-phone"></i> +1 (234) 567-890</p>
+                    <p><i class="fas fa-envelope"></i> info@luxebeauty.com</p>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Luxe Beauty Salon & Spa. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="advanced-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Skin Analysis - Luxe Beauty Salon & Spa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="advanced-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Skin Analysis Styles */
+        .analysis-hero {
+            min-height: 60vh;
+            background: linear-gradient(135deg, var(--primary-dark), var(--accent-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .analysis-hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(225, 195, 0, 0.3);
+        }
+
+        .analysis-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .analysis-workspace {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Upload Section */
+        .upload-section {
+            background: var(--text-light);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--soft-shadow);
+        }
+
+        .upload-area {
+            border: 3px dashed var(--gold);
+            border-radius: 15px;
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--light-pink);
+            margin-bottom: 2rem;
+        }
+
+        .upload-area:hover {
+            background: var(--soft-blush);
+            border-color: var(--khaki-orange);
+            transform: translateY(-2px);
+        }
+
+        .upload-area.dragover {
+            background: var(--gold);
+            color: var(--text-dark);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .upload-text {
+            color: var(--primary-dark);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .upload-hint {
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .preview-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        /* Analysis Form */
+        .analysis-form {
+            background: var(--text-light);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--soft-shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--primary-dark);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--light-pink);
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+            outline: none;
+            box-shadow: 0 0 10px rgba(225, 195, 0, 0.2);
+        }
+
+        .concerns-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .concern-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem;
+            background: var(--light-pink);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .concern-item:hover {
+            background: var(--soft-blush);
+            transform: translateY(-2px);
+        }
+
+        .concern-item.selected {
+            background: var(--gold);
+            color: var(--text-dark);
+        }
+
+        .concern-item input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+
+        /* Analysis Results */
+        .results-section {
+            display: none;
+            background: var(--text-light);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--soft-shadow);
+        }
+
+        .results-section.active {
+            display: block;
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .results-header h2 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .skin-score {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--khaki-orange));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            font-size: 2rem;
+            font-weight: 700;
+            box-shadow: 0 8px 25px rgba(225, 195, 0, 0.3);
+        }
+
+        .score-details {
+            text-align: left;
+        }
+
+        .score-details h3 {
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .score-details p {
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .analysis-card {
+            background: var(--light-pink);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--gold);
+        }
+
+        .analysis-card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .analysis-card h3 i {
+            color: var(--gold);
+        }
+
+        .analysis-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .analysis-card li {
+            padding: 0.5rem 0;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .analysis-card li::before {
+            content: '✓';
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        .recommendations {
+            background: linear-gradient(135deg, var(--primary-dark), var(--accent-dark));
+            color: var(--text-light);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .recommendations h3 {
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .treatment-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .treatment-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1rem;
+            border: 1px solid rgba(225, 195, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .treatment-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .treatment-item h4 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .treatment-item p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .treatment-price {
+            color: var(--khaki-orange);
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* Action Section */
+        .action-section {
+            background: linear-gradient(135deg, var(--primary-dark), var(--accent-dark));
+            color: var(--text-light);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 12px 30px;
+            background: var(--gold);
+            color: var(--text-dark);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(225, 195, 0, 0.4);
+        }
+
+        .action-btn.secondary {
+            background: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--text-light);
+        }
+
+        .action-btn.secondary:hover {
+            background: var(--text-light);
+            color: var(--primary-dark);
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .loading-content {
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .analysis-workspace {
+                grid-template-columns: 1fr;
+            }
+            
+            .concerns-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .skin-score {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="page-transition">
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <h2>Luxe Beauty</h2>
+            </div>
+            <div class="loading-bar"></div>
+            <p>Preparing AI skin analysis...</p>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Analyzing your skin with AI...</p>
+        </div>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" class="nav-logo-link">
+                    <h2>Luxe Beauty</h2>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="gallery-enhanced.html" class="nav-link">Gallery</a></li>
+                <li><a href="team-enhanced.html" class="nav-link">Team</a></li>
+                <li><a href="booking.html" class="nav-link">Booking</a></li>
+                <li><a href="virtual-tryon.html" class="nav-link">Virtual Try-On</a></li>
+                <li><a href="skin-analysis.html" class="nav-link active">Skin Analysis</a></li>
+                <li><a href="loyalty.html" class="nav-link">Rewards</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Enhanced Floating Action Buttons -->
+    <div class="floating-actions">
+        <a href="https://wa.me/1234567890?text=Hi! I just completed the AI skin analysis and I'd like to book a consultation" class="float-btn whatsapp" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <span>WhatsApp</span>
+        </a>
+        <a href="tel:+1234567890" class="float-btn call">
+            <i class="fas fa-phone"></i>
+            <span>Call Now</span>
+        </a>
+        <a href="booking.html" class="float-btn book">
+            <i class="fas fa-calendar-check"></i>
+            <span>Book Now</span>
+        </a>
+    </div>
+
+    <!-- Skin Analysis Hero -->
+    <section class="analysis-hero">
+        <div class="hero-content">
+            <h1>AI Skin Analysis</h1>
+            <p>Discover your skin's unique needs with our advanced AI technology</p>
+        </div>
+    </section>
+
+    <!-- Main Analysis Workspace -->
+    <section class="analysis-workspace">
+        <div class="analysis-container">
+            <div class="analysis-workspace">
+                <!-- Upload Section -->
+                <div class="upload-section">
+                    <h3>Upload Your Photo</h3>
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-camera upload-icon"></i>
+                        <div class="upload-text">Click to upload or drag & drop</div>
+                        <div class="upload-hint">Support: JPG, PNG (Max 5MB)</div>
+                        <input type="file" id="fileInput" accept="image/*">
+                    </div>
+                    <img id="previewImage" class="preview-image" style="display: none;">
+                    
+                    <div class="photo-guidelines">
+                        <h4>Photo Guidelines</h4>
+                        <ul style="color: var(--text-dark); font-size: 0.9rem; padding-left: 1.5rem;">
+                            <li>Natural lighting</li>
+                            <li>No makeup</li>
+                            <li>Clean, dry skin</li>
+                            <li>Front-facing photo</li>
+                            <li>Neutral expression</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Analysis Form -->
+                <div class="analysis-form">
+                    <h3>Tell Us About Your Skin</h3>
+                    <form id="analysisForm">
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" name="age" min="13" max="100" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender" required>
+                                <option value="">Select gender</option>
+                                <option value="female">Female</option>
+                                <option value="male">Male</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="skinType">Current Skin Type</label>
+                            <select id="skinType" name="skinType" required>
+                                <option value="">Select skin type</option>
+                                <option value="normal">Normal</option>
+                                <option value="dry">Dry</option>
+                                <option value="oily">Oily</option>
+                                <option value="combination">Combination</option>
+                                <option value="sensitive">Sensitive</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Skin Concerns</label>
+                            <div class="concerns-grid">
+                                <div class="concern-item">
+                                    <input type="checkbox" id="acne" name="concerns" value="acne">
+                                    <label for="acne">Acne/Blemishes</label>
+                                </div>
+                                <div class="concern-item">
+                                    <input type="checkbox" id="wrinkles" name="concerns" value="wrinkles">
+                                    <label for="wrinkles">Fine Lines/Wrinkles</label>
+                                </div>
+                                <div class="concern-item">
+                                    <input type="checkbox" id="darkspots" name="concerns" value="darkspots">
+                                    <label for="darkspots">Dark Spots</label>
+                                </div>
+                                <div class="concern-item">
+                                    <input type="checkbox" id="dryness" name="concerns" value="dryness">
+                                    <label for="dryness">Dryness</label>
+                                </div>
+                                <div class="concern-item">
+                                    <input type="checkbox" id="oiliness" name="concerns" value="oiliness">
+                                    <label for="oiliness">Oiliness</label>
+                                </div>
+                                <div class="concern-item">
+                                    <input type="checkbox" id="sensitivity" name="concerns" value="sensitivity">
+                                    <label for="sensitivity">Sensitivity</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lifestyle">Lifestyle Factors</label>
+                            <textarea id="lifestyle" name="lifestyle" rows="3" placeholder="Tell us about your diet, stress levels, sleep patterns, etc."></textarea>
+                        </div>
+
+                        <button type="submit" class="action-btn" style="width: 100%;">
+                            <i class="fas fa-microscope"></i> Analyze My Skin
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analysis Results -->
+    <section class="results-section" id="resultsSection">
+        <div class="analysis-container">
+            <div class="results-header">
+                <h2>Your AI Skin Analysis Results</h2>
+                <p>Personalized insights and recommendations based on your unique skin profile</p>
+            </div>
+
+            <div class="skin-score">
+                <div class="score-circle">
+                    <span id="skinScore">85</span>
+                </div>
+                <div class="score-details">
+                    <h3>Skin Health Score</h3>
+                    <p>Your skin shows good overall health with areas for improvement. Our AI analysis has identified specific patterns and characteristics unique to your skin type.</p>
+                </div>
+            </div>
+
+            <div class="analysis-grid">
+                <div class="analysis-card">
+                    <h3><i class="fas fa-search"></i> Skin Characteristics</h3>
+                    <ul id="skinCharacteristics">
+                        <li>Normal to combination skin type</li>
+                        <li>Moderate hydration levels</li>
+                        <li>Even skin tone with minor variations</li>
+                        <li>Healthy skin barrier function</li>
+                    </ul>
+                </div>
+
+                <div class="analysis-card">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Areas of Concern</h3>
+                    <ul id="areasOfConcern">
+                        <li>Mild dehydration in cheek areas</li>
+                        <li>Slight oiliness in T-zone</li>
+                        <li>Early signs of fine lines around eyes</li>
+                        <li>Minor unevenness in skin texture</li>
+                    </ul>
+                </div>
+
+                <div class="analysis-card">
+                    <h3><i class="fas fa-star"></i> Strengths</h3>
+                    <ul id="skinStrengths">
+                        <li>Good overall skin elasticity</li>
+                        <li>Minimal visible pores</li>
+                        <li>Healthy skin microbiome balance</li>
+                        <li>Good natural radiance</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="recommendations">
+                <h3>Recommended Treatments</h3>
+                <div class="treatment-list">
+                    <div class="treatment-item">
+                        <h4>Hydrafacial Treatment</h4>
+                        <p>Deep hydration and exfoliation to address dehydration concerns</p>
+                        <div class="treatment-price">$129</div>
+                    </div>
+                    <div class="treatment-item">
+                        <h4>Anti-Aging Facial</h4>
+                        <p>Targeted treatment for fine lines and prevention</p>
+                        <div class="treatment-price">$159</div>
+                    </div>
+                    <div class="treatment-item">
+                        <h4>Chemical Peel</h4>
+                        <p>Improves skin texture and tone</p>
+                        <div class="treatment-price">$189</div>
+                    </div>
+                    <div class="treatment-item">
+                        <h4>LED Therapy</h4>
+                        <p>Boosts collagen and addresses multiple concerns</p>
+                        <div class="treatment-price">$99</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Action Section -->
+    <section class="action-section">
+        <div class="analysis-container">
+            <h3>Ready to Transform Your Skin?</h3>
+            <p>Book a personalized consultation with our skincare experts to address your specific needs</p>
+            <div class="action-buttons">
+                <button class="action-btn" onclick="bookConsultation()">
+                    <i class="fas fa-calendar-check"></i> Book Consultation
+                </button>
+                <button class="action-btn secondary" onclick="saveResults()">
+                    <i class="fas fa-save"></i> Save Results
+                </button>
+                <button class="action-btn secondary" onclick="shareResults()">
+                    <i class="fas fa-share-alt"></i> Share Results
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Luxe Beauty Salon & Spa</h3>
+                    <p>Enhancing your natural beauty with premium care</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="gallery-enhanced.html">Gallery</a></li>
+                        <li><a href="team-enhanced.html">Team</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Beauty Street, Luxury District</p>
+                    <p><i class="fas fa-phone"></i> +1 (234) 567-890</p>
+                    <p><i class="fas fa-envelope"></i> info@luxebeauty.com</p>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Luxe Beauty Salon & Spa. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // AI Skin Analysis JavaScript
+        let uploadedImage = null;
+        let analysisResults = null;
+
+        // Initialize analysis system
+        function initAnalysisSystem() {
+            setupUploadArea();
+            setupForm();
+            setupConcernSelection();
+        }
+
+        // Setup upload area
+        function setupUploadArea() {
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            
+            uploadArea.addEventListener('click', () => fileInput.click());
+            
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            });
+            
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('dragover');
+            });
+            
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    handleFileUpload(files[0]);
+                }
+            });
+            
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    handleFileUpload(e.target.files[0]);
+                }
+            });
+        }
+
+        // Handle file upload
+        function handleFileUpload(file) {
+            if (!file.type.startsWith('image/')) {
+                alert('Please upload an image file');
+                return;
+            }
+            
+            if (file.size > 5 * 1024 * 1024) {
+                alert('File size must be less than 5MB');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                uploadedImage = e.target.result;
+                displayUploadedImage(uploadedImage);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Display uploaded image
+        function displayUploadedImage(src) {
+            const previewImage = document.getElementById('previewImage');
+            previewImage.src = src;
+            previewImage.style.display = 'block';
+        }
+
+        // Setup form
+        function setupForm() {
+            const form = document.getElementById('analysisForm');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                performAnalysis();
+            });
+        }
+
+        // Setup concern selection
+        function setupConcernSelection() {
+            const concernItems = document.querySelectorAll('.concern-item');
+            
+            concernItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const checkbox = item.querySelector('input[type="checkbox"]');
+                    checkbox.checked = !checkbox.checked;
+                    item.classList.toggle('selected', checkbox.checked);
+                });
+            });
+        }
+
+        // Perform AI analysis
+        function performAnalysis() {
+            const formData = new FormData(document.getElementById('analysisForm'));
+            
+            // Validate form
+            if (!uploadedImage) {
+                alert('Please upload a photo for analysis');
+                return;
+            }
+            
+            // Show loading
+            showLoading(true);
+            
+            // Simulate AI analysis (in real implementation, this would call an AI API)
+            setTimeout(() => {
+                analysisResults = generateMockResults(formData);
+                displayResults(analysisResults);
+                showLoading(false);
+                
+                // Scroll to results
+                document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+            }, 3000);
+        }
+
+        // Generate mock results (simulated AI analysis)
+        function generateMockResults(formData) {
+            const age = parseInt(formData.get('age'));
+            const gender = formData.get('gender');
+            const skinType = formData.get('skinType');
+            const concerns = formData.getAll('concerns');
+            
+            // Calculate skin score based on factors
+            let score = 85;
+            
+            // Adjust score based on age
+            if (age > 40) score -= 5;
+            if (age > 60) score -= 5;
+            
+            // Adjust score based on concerns
+            score -= concerns.length * 3;
+            
+            // Ensure score is within bounds
+            score = Math.max(60, Math.min(95, score));
+            
+            // Generate characteristics based on inputs
+            const characteristics = [
+                `${skinType.charAt(0).toUpperCase() + skinType.slice(1)} skin type`,
+                'Moderate hydration levels',
+                'Even skin tone with minor variations',
+                'Healthy skin barrier function'
+            ];
+            
+            // Generate concerns based on selected issues
+            const areasOfConcern = [];
+            if (concerns.includes('dryness')) areasOfConcern.push('Mild dehydration in cheek areas');
+            if (concerns.includes('oiliness')) areasOfConcern.push('Slight oiliness in T-zone');
+            if (concerns.includes('wrinkles')) areasOfConcern.push('Early signs of fine lines around eyes');
+            if (concerns.includes('acne')) areasOfConcern.push('Occasional breakouts on chin and forehead');
+            if (concerns.includes('darkspots')) areasOfConcern.push('Minor hyperpigmentation on cheeks');
+            
+            // Always add some general concerns
+            if (areasOfConcern.length === 0) {
+                areasOfConcern.push('Minor unevenness in skin texture');
+            }
+            
+            // Generate strengths
+            const strengths = [
+                'Good overall skin elasticity',
+                'Minimal visible pores',
+                'Healthy skin microbiome balance',
+                'Good natural radiance'
+            ];
+            
+            // Generate treatment recommendations
+            const treatments = [
+                { name: 'Hydrafacial Treatment', description: 'Deep hydration and exfoliation', price: '$129' },
+                { name: 'Anti-Aging Facial', description: 'Targeted treatment for fine lines', price: '$159' },
+                { name: 'Chemical Peel', description: 'Improves skin texture and tone', price: '$189' },
+                { name: 'LED Therapy', description: 'Boosts collagen production', price: '$99' }
+            ];
+            
+            return {
+                score,
+                characteristics,
+                areasOfConcern,
+                strengths,
+                treatments
+            };
+        }
+
+        // Display results
+        function displayResults(results) {
+            // Update score
+            document.getElementById('skinScore').textContent = results.score;
+            
+            // Update characteristics
+            const characteristicsList = document.getElementById('skinCharacteristics');
+            characteristicsList.innerHTML = results.characteristics.map(char => `<li>${char}</li>`).join('');
+            
+            // Update concerns
+            const concernsList = document.getElementById('areasOfConcern');
+            concernsList.innerHTML = results.areasOfConcern.map(concern => `<li>${concern}</li>`).join('');
+            
+            // Update strengths
+            const strengthsList = document.getElementById('skinStrengths');
+            strengthsList.innerHTML = results.strengths.map(strength => `<li>${strength}</li>`).join('');
+            
+            // Update treatments
+            const treatmentList = document.querySelector('.treatment-list');
+            treatmentList.innerHTML = results.treatments.map(treatment => `
+                <div class="treatment-item">
+                    <h4>${treatment.name}</h4>
+                    <p>${treatment.description}</p>
+                    <div class="treatment-price">${treatment.price}</div>
+                </div>
+            `).join('');
+            
+            // Show results section
+            document.getElementById('resultsSection').classList.add('active');
+        }
+
+        // Book consultation
+        function bookConsultation() {
+            // Save analysis results to localStorage
+            if (analysisResults) {
+                localStorage.setItem('skinAnalysisResults', JSON.stringify(analysisResults));
+                localStorage.setItem('analysisImage', uploadedImage);
+            }
+            
+            // Redirect to booking page
+            window.location.href = 'booking.html';
+        }
+
+        // Save results
+        function saveResults() {
+            if (!analysisResults) return;
+            
+            const resultsData = {
+                ...analysisResults,
+                image: uploadedImage,
+                date: new Date().toISOString()
+            };
+            
+            // Save to localStorage
+            const savedAnalyses = JSON.parse(localStorage.getItem('skinAnalyses') || '[]');
+            savedAnalyses.push(resultsData);
+            localStorage.setItem('skinAnalyses', JSON.stringify(savedAnalyses));
+            
+            alert('Analysis results saved successfully!');
+        }
+
+        // Share results
+        function shareResults() {
+            if (!analysisResults) return;
+            
+            const shareText = `My AI Skin Analysis Results:\n\nSkin Health Score: ${analysisResults.score}/100\n\nKey Findings:\n${analysisResults.areasOfConcern.join('\n')}\n\nRecommended Treatments:\n${analysisResults.treatments.map(t => `${t.name} - ${t.price}`).join('\n')}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'My AI Skin Analysis Results',
+                    text: shareText
+                });
+            } else {
+                // Fallback - copy to clipboard
+                navigator.clipboard.writeText(shareText).then(() => {
+                    alert('Results copied to clipboard!');
+                });
+            }
+        }
+
+        // Show/hide loading
+        function showLoading(show) {
+            const overlay = document.getElementById('loadingOverlay');
+            overlay.classList.toggle('active', show);
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', initAnalysisSystem);
+
+        // Hide loading screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelector('.loading-screen').classList.add('hidden');
+            }, 1500);
+        });
+    </script>
+    <script src="script.js"></script>
+    <script src="advanced-script.js"></script>
+</body>
+</html>

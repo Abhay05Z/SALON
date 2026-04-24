@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Luxe Beauty Salon & Spa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="advanced-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="page-transition">
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <h2>Luxe Beauty</h2>
+            </div>
+            <div class="loading-bar"></div>
+            <p>Loading beautiful moments...</p>
+        </div>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Luxe Beauty</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
+                <li><a href="team.html" class="nav-link">Team</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Enhanced Floating Action Buttons -->
+    <div class="floating-actions">
+        <a href="https://wa.me/1234567890?text=Hi! I'd like to book an appointment" class="float-btn whatsapp" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <span>WhatsApp</span>
+        </a>
+        <a href="tel:+1234567890" class="float-btn call">
+            <i class="fas fa-phone"></i>
+            <span>Call Now</span>
+        </a>
+        <a href="contact.html#booking" class="float-btn book">
+            <i class="fas fa-calendar-check"></i>
+            <span>Book Now</span>
+        </a>
+    </div>
+
+    <!-- Gallery Hero with 3D Effects -->
+    <section class="gallery-hero">
+        <div class="hero-3d-bg">
+            <div class="floating-element elem-1"></div>
+            <div class="floating-element elem-2"></div>
+            <div class="floating-element elem-3"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="glitch-text">Our Gallery</h1>
+            <p class="hero-subtitle">Experience the art of beauty through our work</p>
+            <div class="gallery-stats">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="500">0</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="1000">0</div>
+                    <div class="stat-label">Transformations</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="50">0</div>
+                    <div class="stat-label">Awards</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Filters -->
+    <section class="gallery-filters-section">
+        <div class="container">
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">All Work</button>
+                <button class="filter-tab" data-filter="bridal">Bridal</button>
+                <button class="filter-tab" data-filter="hair">Hair</button>
+                <button class="filter-tab" data-filter="makeup">Makeup</button>
+                <button class="filter-tab" data-filter="spa">Spa</button>
+                <button class="filter-tab" data-filter="nails">Nails</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Gallery Grid -->
+    <section class="gallery-3d-section">
+        <div class="container">
+            <div class="gallery-3d-grid">
+                <!-- Bridal Gallery Items -->
+                <div class="gallery-item-3d" data-category="bridal">
+                    <div class="gallery-card-3d">
+                        <div class="gallery-image-container">
+                            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Bridal Makeup">
+                            <div class="gallery-overlay">
+                                <div class="overlay-content">
+                                    <h3>Bridal Excellence</h3>
+                                    <p>Complete bridal transformation</p>
+                                    <div class="overlay-actions">
+                                        <button class="view-btn" onclick="openLightbox(this)">
+                                            <i class="fas fa-expand"></i> View
+                                        </button>
+                                        <button class="book-btn" onclick="bookService('Bridal Package')">
+                                            <i class="fas fa-calendar"></i> Book
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="gallery-info">
+                            <div class="gallery-meta">
+                                <span class="category-tag bridal">Bridal</span>
+                                <span class="date">2 days ago</span>
+                            </div>
+                            <h4>Traditional Bridal Look</h4>
+                            <p>Elegant makeup for the perfect day</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hair Gallery Items -->
+                <div class="gallery-item-3d" data-category="hair">
+                    <div class="gallery-card-3d">
+                        <div class="gallery-image-container">
+                            <img src="https://images.unsplash.com/photo-1567758336236-1cc6b0e27479?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Hair Styling">
+                            <div class="gallery-overlay">
+                                <div class="overlay-content">
+                                    <h3>Hair Artistry</h3>
+                                    <p>Premium hair styling</p>
+                                    <div class="overlay-actions">
+                                        <button class="view-btn" onclick="openLightbox(this)">
+                                            <i class="fas fa-expand"></i> View
+                                        </button>
+                                        <button class="book-btn" onclick="bookService('Hair Styling')">
+                                            <i class="fas fa-calendar"></i> Book
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="gallery-info">
+                            <div class="gallery-meta">
+                                <span class="category-tag hair">Hair</span>
+                                <span class="date">1 week ago</span>
+                            </div>
+                            <h4>Modern Cut & Color</h4>
+                            <p>Trendy hairstyle with highlights</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Makeup Gallery Items -->
+                <div class="gallery-item-3d" data-category="makeup">
+                    <div class="gallery-card-3d">
+                        <div class="gallery-image-container">
+                            <img src="https://images.unsplash.com/photo-1596462502268-27953e9e78d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Makeup">
+                            <div class="gallery-overlay">
+                                <div class="overlay-content">
+                                    <h3>Makeup Magic</h3>
+                                    <p>Professional makeup artistry</p>
+                                    <div class="overlay-actions">
+                                        <button class="view-btn" onclick="openLightbox(this)">
+                                            <i class="fas fa-expand"></i> View
+                                        </button>
+                                        <button class="book-btn" onclick="bookService('Makeup Service')">
+                                            <i class="fas fa-calendar"></i> Book
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="gallery-info">
+                            <div class="gallery-meta">
+                                <span class="category-tag makeup">Makeup</span>
+                                <span class="date">3 days ago</span>
+                            </div>
+                            <h4>Evening Glamour</h4>
+                            <p>Sophisticated evening makeup</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spa Gallery Items -->
+                <div class="gallery-item-3d" data-category="spa">
+                    <div class="gallery-card-3d">
+                        <div class="gallery-image-container">
+                            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Spa Treatment">
+                            <div class="gallery-overlay">
+                                <div class="overlay-content">
+                                    <h3>Spa Relaxation</h3>
+                                    <p>Luxurious spa treatments</p>
+                                    <div class="overlay-actions">
+                                        <button class="view-btn" onclick="openLightbox(this)">
+                                            <i class="fas fa-expand"></i> View
+                                        </button>
+                                        <button class="book-btn" onclick="bookService('Spa Package')">
+                                            <i class="fas fa-calendar"></i> Book
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="gallery-info">
+                            <div class="gallery-meta">
+                                <span class="category-tag spa">Spa</span>
+                                <span class="date">5 days ago</span>
+                            </div>
+                            <h4>Relaxation Therapy</h4>
+                            <p>Ultimate spa experience</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nails Gallery Items -->
+                <div class="gallery-item-3d" data-category="nails">
+                    <div class="gallery-card-3d">
+                        <div class="gallery-image-container">
+                            <img src="https://images.unsplash.com/photo-1611090454935-394e3e78af2c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Nail Art">
+                            <div class="gallery-overlay">
+                                <div class="overlay-content">
+                                    <h3>Nail Art</h3>
+                                    <p>Creative nail designs</p>
+                                    <div class="overlay-actions">
+                                        <button class="view-btn" onclick="openLightbox(this)">
+                                            <i class="fas fa-expand"></i> View
+                                        </button>
+                                        <button class="book-btn" onclick="bookService('Nail Art')">
+                                            <i class="fas fa-calendar"></i> Book
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="gallery-info">
+                            <div class="gallery-meta">
+                                <span class="category-tag nails">Nails</span>
+                                <span class="date">1 week ago</span>
+                            </div>
+                            <h4>Artistic Nail Design</h4>
+                            <p>Creative nail artistry</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Gallery Items -->
+                <div class="gallery-item-3d" data-category="bridal">
+                    <div class="gallery-card-3d">
+                        <div class="gallery-image-container">
+                            <img src="https://images.unsplash.com/photo-1534552649923-383169c5e5e3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Bridal Portrait">
+                            <div class="gallery-overlay">
+                                <div class="overlay-content">
+                                    <h3>Bridal Portrait</h3>
+                                    <p>Timeless bridal beauty</p>
+                                    <div class="overlay-actions">
+                                        <button class="view-btn" onclick="openLightbox(this)">
+                                            <i class="fas fa-expand"></i> View
+                                        </button>
+                                        <button class="book-btn" onclick="bookService('Bridal Package')">
+                                            <i class="fas fa-calendar"></i> Book
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="gallery-info">
+                            <div class="gallery-meta">
+                                <span class="category-tag bridal">Bridal</span>
+                                <span class="date">2 weeks ago</span>
+                            </div>
+                            <h4>Classic Bridal Beauty</h4>
+                            <p>Traditional elegance</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item-3d" data-category="hair">
+                    <div class="gallery-card-3d">
+                        <div class="gallery-image-container">
+                            <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Hair Color">
+                            <div class="gallery-overlay">
+                                <div class="overlay-content">
+                                    <h3>Hair Color</h3>
+                                    <p>Vibrant hair coloring</p>
+                                    <div class="overlay-actions">
+                                        <button class="view-btn" onclick="openLightbox(this)">
+                                            <i class="fas fa-expand"></i> View
+                                        </button>
+                                        <button class="book-btn" onclick="bookService('Hair Coloring')">
+                                            <i class="fas fa-calendar"></i> Book
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="gallery-info">
+                            <div class="gallery-meta">
+                                <span class="category-tag hair">Hair</span>
+                                <span class="date">4 days ago</span>
+                            </div>
+                            <h4>Balayage Masterpiece</h4>
+                            <p>Natural sun-kissed highlights</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item-3d" data-category="makeup">
+                    <div class="gallery-card-3d">
+                        <div class="gallery-image-container">
+                            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Professional Makeup">
+                            <div class="gallery-overlay">
+                                <div class="overlay-content">
+                                    <h3>Pro Makeup</h3>
+                                    <p>Professional makeup service</p>
+                                    <div class="overlay-actions">
+                                        <button class="view-btn" onclick="openLightbox(this)">
+                                            <i class="fas fa-expand"></i> View
+                                        </button>
+                                        <button class="book-btn" onclick="bookService('Professional Makeup')">
+                                            <i class="fas fa-calendar"></i> Book
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="gallery-info">
+                            <div class="gallery-meta">
+                                <span class="category-tag makeup">Makeup</span>
+                                <span class="date">6 days ago</span>
+                            </div>
+                            <h4>Professional Finish</h4>
+                            <p>HD camera-ready makeup</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Feed Section -->
+    <section class="instagram-feed">
+        <div class="container">
+            <h2 class="section-title">Follow Us on Instagram</h2>
+            <div class="instagram-grid">
+                <div class="instagram-item">
+                    <img src="https://images.unsplash.com/photo-1570172619644-dfd80ed5a5c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Instagram Post">
+                    <div class="instagram-overlay">
+                        <i class="fab fa-instagram"></i>
+                        <span>View on Instagram</span>
+                    </div>
+                </div>
+                <div class="instagram-item">
+                    <img src="https://images.unsplash.com/photo-1595576508838-0a6646c5de35?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Instagram Post">
+                    <div class="instagram-overlay">
+                        <i class="fab fa-instagram"></i>
+                        <span>View on Instagram</span>
+                    </div>
+                </div>
+                <div class="instagram-item">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Instagram Post">
+                    <div class="instagram-overlay">
+                        <i class="fab fa-instagram"></i>
+                        <span>View on Instagram</span>
+                    </div>
+                </div>
+                <div class="instagram-item">
+                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Instagram Post">
+                    <div class="instagram-overlay">
+                        <i class="fab fa-instagram"></i>
+                        <span>View on Instagram</span>
+                    </div>
+                </div>
+                <div class="instagram-item">
+                    <img src="https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Instagram Post">
+                    <div class="instagram-overlay">
+                        <i class="fab fa-instagram"></i>
+                        <span>View on Instagram</span>
+                    </div>
+                </div>
+                <div class="instagram-item">
+                    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Instagram Post">
+                    <div class="instagram-overlay">
+                        <i class="fab fa-instagram"></i>
+                        <span>View on Instagram</span>
+                    </div>
+                </div>
+            </div>
+            <div class="instagram-cta">
+                <a href="https://instagram.com/luxebeautysalon" class="btn-3d" target="_blank">
+                    <i class="fab fa-instagram"></i> Follow @luxebeautysalon
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" class="lightbox-modal">
+        <div class="lightbox-content">
+            <button class="lightbox-close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="lightbox-image-container">
+                <img id="lightbox-image" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Gallery Image">
+            </div>
+            <div class="lightbox-info">
+                <h3 id="lightbox-title"></h3>
+                <p id="lightbox-description"></p>
+                <div class="lightbox-actions">
+                    <button class="btn-3d" onclick="bookCurrentService()">Book This Service</button>
+                    <button class="btn-3d secondary" onclick="shareImage()">Share</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Luxe Beauty Salon & Spa</h3>
+                    <p>Enhancing your natural beauty with premium care</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Beauty Street, Luxury District</p>
+                    <p><i class="fas fa-phone"></i> +1 (234) 567-890</p>
+                    <p><i class="fas fa-envelope"></i> info@luxebeauty.com</p>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Luxe Beauty Salon & Spa. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="advanced-script.js"></script>
+    <script src="gallery-script.js"></script>
+</body>
+</html>

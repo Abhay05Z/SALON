@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team - Luxe Beauty Salon & Spa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="advanced-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Enhanced Team Styles */
+        .team-hero {
+            min-height: 60vh;
+            background: linear-gradient(135deg, var(--primary-dark), var(--accent-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(225, 195, 0, 0.3);
+        }
+
+        .team-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .team-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: var(--text-light);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            font-family: var(--font-body);
+            font-weight: 500;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--gold);
+            color: var(--text-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .team-member-card {
+            background: var(--text-light);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--soft-shadow);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .team-member-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .member-header {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .member-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .team-member-card:hover .member-image {
+            transform: scale(1.1);
+        }
+
+        .member-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gold);
+            color: var(--text-dark);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .member-status {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #25D366;
+            animation: pulse 2s infinite;
+        }
+
+        .member-content {
+            padding: 2rem;
+        }
+
+        .member-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .member-title {
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .member-bio {
+            color: var(--text-dark);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .member-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-tag {
+            background: var(--light-pink);
+            color: var(--primary-dark);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .member-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem 0;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-dark);
+        }
+
+        .member-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .member-btn {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .member-btn.primary {
+            background: var(--gold);
+            color: var(--text-dark);
+        }
+
+        .member-btn.primary:hover {
+            background: var(--khaki-orange);
+            transform: translateY(-2px);
+        }
+
+        .member-btn.secondary {
+            background: var(--light-pink);
+            color: var(--primary-dark);
+        }
+
+        .member-btn.secondary:hover {
+            background: var(--soft-blush);
+            transform: translateY(-2px);
+        }
+
+        /* Portfolio Modal */
+        .portfolio-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10000;
+            overflow-y: auto;
+        }
+
+        .portfolio-modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--text-light);
+            border-radius: 20px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gold);
+            color: var(--text-dark);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            transform: scale(1.1);
+        }
+
+        .modal-header {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .modal-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-member-info {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .modal-member-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--gold);
+        }
+
+        .modal-member-details h3 {
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-member-details .title {
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-member-details .status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .portfolio-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-item:hover {
+            transform: scale(1.05);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            transform: translateY(0);
+        }
+
+        .portfolio-services {
+            background: var(--light-pink);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .service-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .service-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-item i {
+            color: var(--gold);
+        }
+
+        .reviews-section {
+            margin-top: 2rem;
+        }
+
+        .review-item {
+            background: var(--warm-neutral);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .reviewer-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            font-weight: bold;
+        }
+
+        .reviewer-info h4 {
+            margin: 0;
+            color: var(--primary-dark);
+        }
+
+        .reviewer-info .date {
+            font-size: 0.8rem;
+            color: var(--text-dark);
+        }
+
+        .review-rating {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .review-text {
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-member-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .portfolio-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body class="page-transition">
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <h2>Luxe Beauty</h2>
+            </div>
+            <div class="loading-bar"></div>
+            <p>Loading our expert team...</p>
+        </div>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" class="nav-logo-link">
+                    <h2>Luxe Beauty</h2>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="gallery-enhanced.html" class="nav-link">Gallery</a></li>
+                <li><a href="team-enhanced.html" class="nav-link active">Team</a></li>
+                <li><a href="booking.html" class="nav-link">Booking</a></li>
+                <li><a href="virtual-tryon.html" class="nav-link">Virtual Try-On</a></li>
+                <li><a href="skin-analysis.html" class="nav-link">Skin Analysis</a></li>
+                <li><a href="loyalty.html" class="nav-link">Rewards</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Enhanced Floating Action Buttons -->
+    <div class="floating-actions">
+        <a href="https://wa.me/1234567890?text=Hi! I'd like to book with a specific stylist" class="float-btn whatsapp" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <span>WhatsApp</span>
+        </a>
+        <a href="tel:+1234567890" class="float-btn call">
+            <i class="fas fa-phone"></i>
+            <span>Call Now</span>
+        </a>
+        <a href="booking.html" class="float-btn book">
+            <i class="fas fa-calendar-check"></i>
+            <span>Book Now</span>
+        </a>
+    </div>
+
+    <!-- Team Hero -->
+    <section class="team-hero">
+        <div class="hero-content">
+            <h1>Meet Our Expert Team</h1>
+            <p>Talented professionals dedicated to enhancing your natural beauty</p>
+            <div class="team-filters">
+                <button class="filter-btn active" data-filter="all">All Team</button>
+                <button class="filter-btn" data-filter="stylists">Stylists</button>
+                <button class="filter-btn" data-filter="estheticians">Estheticians</button>
+                <button class="filter-btn" data-filter="therapists">Therapists</button>
+                <button class="filter-btn" data-filter="technicians">Technicians</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Grid -->
+    <section class="team-section">
+        <div class="team-container">
+            <div class="team-grid">
+                <!-- Team Member 1 -->
+                <div class="team-member-card" data-category="stylists">
+                    <div class="member-header">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Sarah Johnson" class="member-image">
+                        <div class="member-badge">Master Stylist</div>
+                        <div class="member-status">
+                            <div class="status-dot"></div>
+                            <span>Available</span>
+                        </div>
+                    </div>
+                    <div class="member-content">
+                        <h3 class="member-name">Sarah Johnson</h3>
+                        <div class="member-title">Senior Hair Stylist & Color Specialist</div>
+                        <p class="member-bio">With over 15 years of experience, Sarah specializes in creative color techniques and modern cuts. She's passionate about helping clients find their perfect look.</p>
+                        <div class="member-skills">
+                            <span class="skill-tag">Balayage</span>
+                            <span class="skill-tag">Precision Cutting</span>
+                            <span class="skill-tag">Color Correction</span>
+                            <span class="skill-tag">Bridal Styling</span>
+                        </div>
+                        <div class="member-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">2,500+</div>
+                                <div class="stat-label">Happy Clients</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">15</div>
+                                <div class="stat-label">Years Exp.</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">4.9</div>
+                                <div class="stat-label">Rating</div>
+                            </div>
+                        </div>
+                        <div class="member-actions">
+                            <button class="member-btn primary" onclick="viewPortfolio('sarah')">
+                                <i class="fas fa-briefcase"></i> Portfolio
+                            </button>
+                            <button class="member-btn secondary" onclick="bookWithStylist('sarah')">
+                                <i class="fas fa-calendar"></i> Book
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="team-member-card" data-category="estheticians">
+                    <div class="member-header">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b332c1ca?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Emily Chen" class="member-image">
+                        <div class="member-badge">Lead Esthetician</div>
+                        <div class="member-status">
+                            <div class="status-dot"></div>
+                            <span>Available</span>
+                        </div>
+                    </div>
+                    <div class="member-content">
+                        <h3 class="member-name">Emily Chen</h3>
+                        <div class="member-title">Licensed Esthetician & Skincare Expert</div>
+                        <p class="member-bio">Emily is a certified skincare specialist with expertise in advanced facial treatments and chemical peels. She believes in personalized skincare solutions.</p>
+                        <div class="member-skills">
+                            <span class="skill-tag">Hydrafacial</span>
+                            <span class="skill-tag">Chemical Peels</span>
+                            <span class="skill-tag">Microneedling</span>
+                            <span class="skill-tag">LED Therapy</span>
+                        </div>
+                        <div class="member-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">1,800+</div>
+                                <div class="stat-label">Happy Clients</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">8</div>
+                                <div class="stat-label">Years Exp.</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">4.8</div>
+                                <div class="stat-label">Rating</div>
+                            </div>
+                        </div>
+                        <div class="member-actions">
+                            <button class="member-btn primary" onclick="viewPortfolio('emily')">
+                                <i class="fas fa-briefcase"></i> Portfolio
+                            </button>
+                            <button class="member-btn secondary" onclick="bookWithStylist('emily')">
+                                <i class="fas fa-calendar"></i> Book
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="team-member-card" data-category="therapists">
+                    <div class="member-header">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Michael Davis" class="member-image">
+                        <div class="member-badge">Master Therapist</div>
+                        <div class="member-status">
+                            <div class="status-dot"></div>
+                            <span>Available</span>
+                        </div>
+                    </div>
+                    <div class="member-content">
+                        <h3 class="member-name">Michael Davis</h3>
+                        <div class="member-title">Licensed Massage Therapist & Spa Manager</div>
+                        <p class="member-bio">Michael is a certified massage therapist with over 10 years of experience in various massage techniques and spa therapies.</p>
+                        <div class="member-skills">
+                            <span class="skill-tag">Deep Tissue</span>
+                            <span class="skill-tag">Swedish Massage</span>
+                            <span class="skill-tag">Hot Stone</span>
+                            <span class="skill-tag">Aromatherapy</span>
+                        </div>
+                        <div class="member-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">1,200+</div>
+                                <div class="stat-label">Happy Clients</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">10</div>
+                                <div class="stat-label">Years Exp.</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">4.9</div>
+                                <div class="stat-label">Rating</div>
+                            </div>
+                        </div>
+                        <div class="member-actions">
+                            <button class="member-btn primary" onclick="viewPortfolio('michael')">
+                                <i class="fas fa-briefcase"></i> Portfolio
+                            </button>
+                            <button class="member-btn secondary" onclick="bookWithStylist('michael')">
+                                <i class="fas fa-calendar"></i> Book
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 4 -->
+                <div class="team-member-card" data-category="technicians">
+                    <div class="member-header">
+                        <img src="https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Jessica Martinez" class="member-image">
+                        <div class="member-badge">Master Technician</div>
+                        <div class="member-status">
+                            <div class="status-dot"></div>
+                            <span>Available</span>
+                        </div>
+                    </div>
+                    <div class="member-content">
+                        <h3 class="member-name">Jessica Martinez</h3>
+                        <div class="member-title">Nail Technician & Artist</div>
+                        <p class="member-bio">Jessica is a creative nail artist specializing in intricate designs and gel applications. She stays updated with the latest nail trends.</p>
+                        <div class="member-skills">
+                            <span class="skill-tag">Gel Nails</span>
+                            <span class="skill-tag">Nail Art</span>
+                            <span class="skill-tag">Acrylics</span>
+                            <span class="skill-tag">Manicures</span>
+                        </div>
+                        <div class="member-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">900+</div>
+                                <div class="stat-label">Happy Clients</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">6</div>
+                                <div class="stat-label">Years Exp.</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">4.7</div>
+                                <div class="stat-label">Rating</div>
+                            </div>
+                        </div>
+                        <div class="member-actions">
+                            <button class="member-btn primary" onclick="viewPortfolio('jessica')">
+                                <i class="fas fa-briefcase"></i> Portfolio
+                            </button>
+                            <button class="member-btn secondary" onclick="bookWithStylist('jessica')">
+                                <i class="fas fa-calendar"></i> Book
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 5 -->
+                <div class="team-member-card" data-category="stylists">
+                    <div class="member-header">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="David Wilson" class="member-image">
+                        <div class="member-badge">Senior Stylist</div>
+                        <div class="member-status">
+                            <div class="status-dot"></div>
+                            <span>Busy</span>
+                        </div>
+                    </div>
+                    <div class="member-content">
+                        <h3 class="member-name">David Wilson</h3>
+                        <div class="member-title">Men's Grooming Specialist</div>
+                        <p class="member-bio">David specializes in modern men's grooming, from classic cuts to contemporary styles. He's known for his attention to detail.</p>
+                        <div class="member-skills">
+                            <span class="skill-tag">Men's Cuts</span>
+                            <span class="skill-tag">Beard Styling</span>
+                            <span class="skill-tag">Hot Towel Shaves</span>
+                            <span class="skill-tag">Color Services</span>
+                        </div>
+                        <div class="member-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">1,100+</div>
+                                <div class="stat-label">Happy Clients</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">7</div>
+                                <div class="stat-label">Years Exp.</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">4.8</div>
+                                <div class="stat-label">Rating</div>
+                            </div>
+                        </div>
+                        <div class="member-actions">
+                            <button class="member-btn primary" onclick="viewPortfolio('david')">
+                                <i class="fas fa-briefcase"></i> Portfolio
+                            </button>
+                            <button class="member-btn secondary" onclick="bookWithStylist('david')">
+                                <i class="fas fa-calendar"></i> Book
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 6 -->
+                <div class="team-member-card" data-category="estheticians">
+                    <div class="member-header">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Amanda Foster" class="member-image">
+                        <div class="member-badge">Bridal Specialist</div>
+                        <div class="member-status">
+                            <div class="status-dot"></div>
+                            <span>Available</span>
+                        </div>
+                    </div>
+                    <div class="member-content">
+                        <h3 class="member-name">Amanda Foster</h3>
+                        <div class="member-title">Bridal Makeup Artist</div>
+                        <p class="member-bio">Amanda is a renowned bridal makeup artist with experience in high-end weddings and photoshoots. She creates timeless, elegant looks.</p>
+                        <div class="member-skills">
+                            <span class="skill-tag">Bridal Makeup</span>
+                            <span class="skill-tag">Airbrush</span>
+                            <span class="skill-tag">Special Effects</span>
+                            <span class="skill-tag">Color Theory</span>
+                        </div>
+                        <div class="member-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">300+</div>
+                                <div class="stat-label">Happy Brides</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">12</div>
+                                <div class="stat-label">Years Exp.</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">5.0</div>
+                                <div class="stat-label">Rating</div>
+                            </div>
+                        </div>
+                        <div class="member-actions">
+                            <button class="member-btn primary" onclick="viewPortfolio('amanda')">
+                                <i class="fas fa-briefcase"></i> Portfolio
+                            </button>
+                            <button class="member-btn secondary" onclick="bookWithStylist('amanda')">
+                                <i class="fas fa-calendar"></i> Book
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Modal -->
+    <div class="portfolio-modal" id="portfolioModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Portfolio Header" id="modalHeaderImage">
+            </div>
+            <div class="modal-body">
+                <div class="modal-member-info">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Member Avatar" class="modal-member-avatar" id="modalAvatar">
+                    <div class="modal-member-details">
+                        <h3 id="modalName">Sarah Johnson</h3>
+                        <div class="title" id="modalTitle">Senior Hair Stylist & Color Specialist</div>
+                        <div class="status">
+                            <div class="status-dot"></div>
+                            <span>Available for bookings</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-gallery" id="portfolioGallery">
+                    <!-- Portfolio items will be dynamically added -->
+                </div>
+
+                <div class="portfolio-services">
+                    <h4>Services Offered</h4>
+                    <div class="service-list" id="serviceList">
+                        <!-- Services will be dynamically added -->
+                    </div>
+                </div>
+
+                <div class="reviews-section">
+                    <h4>Client Reviews</h4>
+                    <div id="reviewsList">
+                        <!-- Reviews will be dynamically added -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Luxe Beauty Salon & Spa</h3>
+                    <p>Enhancing your natural beauty with premium care</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="gallery-enhanced.html">Gallery</a></li>
+                        <li><a href="team-enhanced.html">Team</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Beauty Street, Luxury District</p>
+                    <p><i class="fas fa-phone"></i> +1 (234) 567-890</p>
+                    <p><i class="fas fa-envelope"></i> info@luxebeauty.com</p>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Luxe Beauty Salon & Spa. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Team Portfolio System
+        const teamMembers = {
+            sarah: {
+                name: 'Sarah Johnson',
+                title: 'Senior Hair Stylist & Color Specialist',
+                image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80',
+                portfolio: [
+                    'https://images.unsplash.com/photo-1567758336236-1cc6b0e27479?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80',
+                    'https://images.unsplash.com/photo-1560069002-3cde9158a0a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80',
+                    'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80'
+                ],
+                services: [
+                    { icon: 'fa-cut', name: 'Precision Haircuts' },
+                    { icon: 'fa-palette', name: 'Full Head Color' },
+                    { icon: 'fa-magic', name: 'Highlights & Balayage' },
+                    { icon: 'fa-star', name: 'Keratin Treatments' },
+                    { icon: 'fa-heart', name: 'Bridal Styling' },
+                    { icon: 'fa-graduation-cap', name: 'Hair Education' }
+                ],
+                reviews: [
+                    {
+                        name: 'Emily R.',
+                        date: '2 weeks ago',
+                        rating: 5,
+                        text: 'Sarah is absolutely amazing! She understood exactly what I wanted and delivered beyond my expectations. My hair has never looked better!'
+                    },
+                    {
+                        name: 'Jessica M.',
+                        date: '1 month ago',
+                        rating: 5,
+                        text: 'Best colorist I\'ve ever been to! Sarah transformed my hair and the color is perfect. She\'s so knowledgeable and professional.'
+                    }
+                ]
+            },
+            emily: {
+                name: 'Emily Chen',
+                title: 'Licensed Esthetician & Skincare Expert',
+                image: 'https://images.unsplash.com/photo-1494790108755-2616b332c1ca?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80',
+                portfolio: [
+                    'https://images.unsplash.com/photo-1570172619644-dfd80ed5a5c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80',
+                    'https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80',
+                    'https://images.unsplash.com/photo-1611090454935-394e3e78af2c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80'
+                ],
+                services: [
+                    { icon: 'fa-spa', name: 'Hydrafacial' },
+                    { icon: 'fa-sun', name: 'Chemical Peels' },
+                    { icon: 'fa-microscope', name: 'Microneedling' },
+                    { icon: 'fa-lightbulb', name: 'LED Therapy' },
+                    { icon: 'fa-leaf', name: 'Organic Facials' },
+                    { icon: 'fa-user-check', name: 'Skin Analysis' }
+                ],
+                reviews: [
+                    {
+                        name: 'Maria L.',
+                        date: '1 week ago',
+                        rating: 5,
+                        text: 'Emily gave me the best facial of my life! My skin is glowing and she taught me so much about proper skincare.'
+                    },
+                    {
+                        name: 'Nancy K.',
+                        date: '3 weeks ago',
+                        rating: 5,
+                        text: 'Professional and knowledgeable. Emily really takes time to understand your skin concerns and customize treatments.'
+                    }
+                ]
+            },
+            michael: {
+                name: 'Michael Davis',
+                title: 'Licensed Massage Therapist & Spa Manager',
+                image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80',
+                portfolio: [
+                    'https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80',
+                    'https://images.unsplash.com/photo-1600334037146-5e1e9e7e7c8e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80',
+                    'https://images.unsplash.com/photo-1544161515-4ab6ce6db868?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80'
+                ],
+                services: [
+                    { icon: 'fa-hand-paper', name: 'Deep Tissue Massage' },
+                    { icon: 'fa-water', name: 'Swedish Massage' },
+                    { icon: 'fa-fire', name: 'Hot Stone Therapy' },
+                    { icon: 'fa-leaf', name: 'Aromatherapy' },
+                    { icon: 'fa-heart', name: 'Couples Massage' },
+                    { icon: 'fa-briefcase', name: 'Corporate Wellness' }
+                ],
+                reviews: [
+                    {
+                        name: 'Robert T.',
+                        date: '2 days ago',
+                        rating: 5,
+                        text: 'Michael is an incredible therapist! He worked out all my knots and I left feeling completely relaxed.'
+                    },
+                    {
+                        name: 'Lisa Anderson',
+                        date: '1 week ago',
+                        rating: 5,
+                        text: 'Best massage I\'ve ever had! Michael really knows his stuff and the spa atmosphere is perfect.'
+                    }
+                ]
+            },
+            jessica: {
+                name: 'Jessica Martinez',
+                title: 'Nail Technician & Artist',
+                image: 'https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80',
+                portfolio: [
+                    'https://images.unsplash.com/photo-1611090454935-394e3e78af2c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80',
+                    'https://images.unsplash.com/photo-1604654893394-581e23fb4b73?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80',
+                    'https://images.unsplash.com/photo-1561046425-32b5a8465c2c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80'
+                ],
+                services: [
+                    { icon: 'fa-hand-sparkles', name: 'Gel Manicures' },
+                    { icon: 'fa-paint-brush', name: 'Nail Art Design' },
+                    { icon: 'fa-hand-rock', name: 'Acrylic Extensions' },
+                    { icon: 'fa-spa', name: 'Pedicure Spa' },
+                    { icon: 'fa-gem', name: '3D Nail Art' },
+                    { icon: 'fa-star', name: 'Custom Designs' }
+                ],
+                reviews: [
+                    {
+                        name: 'Ashley B.',
+                        date: '4 days ago',
+                        rating: 5,
+                        text: 'Jessica is a nail artist! The designs she creates are absolutely stunning and always last so long.'
+                    },
+                    {
+                        name: 'Tiffany S.',
+                        date: '2 weeks ago',
+                        rating: 5,
+                        text: 'Amazing attention to detail and so creative! I always get compliments on my nails.'
+                    }
+                ]
+            },
+            david: {
+                name: 'David Wilson',
+                title: 'Men\'s Grooming Specialist',
+                image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80',
+                portfolio: [
+                    'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80',
+                    'https://images.unsplash.com/photo-1521319649252-4b29c2464e9a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80',
+                    'https://images.unsplash.com/photo-1537249188896-4dba140f3d7e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80'
+                ],
+                services: [
+                    { icon: 'fa-cut', name: 'Men\'s Haircuts' },
+                    { icon: 'fa-beard', name: 'Beard Trimming' },
+                    { icon: 'fa-hot-towel', name: 'Hot Towel Shaves' },
+                    { icon: 'fa-palette', name: 'Men\'s Color' },
+                    { icon: 'fa-crown', name: 'Classic Styles' },
+                    { icon: 'fa-star', name: 'Modern Cuts' }
+                ],
+                reviews: [
+                    {
+                        name: 'James M.',
+                        date: '1 week ago',
+                        rating: 5,
+                        text: 'David gives the best haircut I\'ve ever had! He\'s a master at his craft and really listens to what you want.'
+                    },
+                    {
+                        name: 'Chris Johnson',
+                        date: '3 weeks ago',
+                        rating: 5,
+                        text: 'Professional and skilled. David transformed my look and I get compliments everywhere I go.'
+                    }
+                ]
+            },
+            amanda: {
+                name: 'Amanda Foster',
+                title: 'Bridal Makeup Artist',
+                image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80',
+                portfolio: [
+                    'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80',
+                    'https://images.unsplash.com/photo-1596462502268-27953e9e78d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80',
+                    'https://images.unsplash.com/photo-1534529757473-e81a4d6f8b8f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80'
+                ],
+                services: [
+                    { icon: 'fa-heart', name: 'Bridal Makeup' },
+                    { icon: 'fa-spray-can', name: 'Airbrush Makeup' },
+                    { icon: 'fa-camera', name: 'Photoshoot Makeup' },
+                    { icon: 'fa-magic', name: 'Special Effects' },
+                    { icon: 'fa-palette', name: 'Color Theory' },
+                    { icon: 'fa-graduation-cap', name: 'Makeup Lessons' }
+                ],
+                reviews: [
+                    {
+                        name: 'Rachel W.',
+                        date: '2 weeks ago',
+                        rating: 5,
+                        text: 'Amanda made me feel absolutely beautiful on my wedding day! She\'s a true artist and professional.'
+                    },
+                    {
+                        name: 'Sophie Turner',
+                        date: '1 month ago',
+                        rating: 5,
+                        text: 'Incredible makeup artist! Amanda understood my vision perfectly and executed it flawlessly.'
+                    }
+                ]
+            }
+        };
+
+        // Initialize team system
+        function initTeamSystem() {
+            setupFilters();
+            setupModal();
+        }
+
+        // Setup filters
+        function setupFilters() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const teamCards = document.querySelectorAll('.team-member-card');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.dataset.filter;
+                    
+                    // Update active button
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    // Filter team cards
+                    if (filter === 'all') {
+                        teamCards.forEach(card => card.style.display = 'block');
+                    } else {
+                        teamCards.forEach(card => {
+                            card.style.display = card.dataset.category === filter ? 'block' : 'none';
+                        });
+                    }
+                });
+            });
+        }
+
+        // Setup modal
+        function setupModal() {
+            const modal = document.getElementById('portfolioModal');
+            
+            // Close modal when clicking outside
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+        }
+
+        // View portfolio
+        function viewPortfolio(memberId) {
+            const member = teamMembers[memberId];
+            if (!member) return;
+            
+            // Update modal content
+            document.getElementById('modalName').textContent = member.name;
+            document.getElementById('modalTitle').textContent = member.title;
+            document.getElementById('modalAvatar').src = member.image;
+            document.getElementById('modalHeaderImage').src = member.image;
+            
+            // Update portfolio gallery
+            const gallery = document.getElementById('portfolioGallery');
+            gallery.innerHTML = '';
+            member.portfolio.forEach(image => {
+                const item = document.createElement('div');
+                item.className = 'portfolio-item';
+                item.innerHTML = `
+                    <img src="${image}" alt="${member.name}'s work">
+                    <div class="portfolio-overlay">
+                        <h5>${member.name}'s Work</h5>
+                    </div>
+                `;
+                gallery.appendChild(item);
+            });
+            
+            // Update services
+            const serviceList = document.getElementById('serviceList');
+            serviceList.innerHTML = '';
+            member.services.forEach(service => {
+                const item = document.createElement('div');
+                item.className = 'service-item';
+                item.innerHTML = `
+                    <i class="fas ${service.icon}"></i>
+                    <span>${service.name}</span>
+                `;
+                serviceList.appendChild(item);
+            });
+            
+            // Update reviews
+            const reviewsList = document.getElementById('reviewsList');
+            reviewsList.innerHTML = '';
+            member.reviews.forEach(review => {
+                const item = document.createElement('div');
+                item.className = 'review-item';
+                item.innerHTML = `
+                    <div class="review-header">
+                        <div class="reviewer-avatar">${review.name.charAt(0)}</div>
+                        <div class="reviewer-info">
+                            <h4>${review.name}</h4>
+                            <div class="date">${review.date}</div>
+                        </div>
+                    </div>
+                    <div class="review-rating">
+                        ${generateStars(review.rating)}
+                    </div>
+                    <div class="review-text">${review.text}</div>
+                `;
+                reviewsList.appendChild(item);
+            });
+            
+            // Show modal
+            document.getElementById('portfolioModal').classList.add('active');
+        }
+
+        // Generate star rating
+        function generateStars(rating) {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                stars += `<i class="fas fa-star${i <= rating ? '' : '-o'}"></i>`;
+            }
+            return stars;
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('portfolioModal').classList.remove('active');
+        }
+
+        // Book with stylist
+        function bookWithStylist(memberId) {
+            const member = teamMembers[memberId];
+            if (!member) return;
+            
+            // Save stylist preference to localStorage
+            localStorage.setItem('preferredStylist', memberId);
+            localStorage.setItem('stylistName', member.name);
+            
+            // Redirect to booking page
+            window.location.href = 'booking.html';
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', initTeamSystem);
+
+        // Hide loading screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelector('.loading-screen').classList.add('hidden');
+            }, 1500);
+        });
+    </script>
+    <script src="script.js"></script>
+    <script src="advanced-script.js"></script>
+</body>
+</html>

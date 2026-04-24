@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loyalty Rewards - Luxe Beauty Salon & Spa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="advanced-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Loyalty Program Styles */
+        .loyalty-hero {
+            min-height: 60vh;
+            background: linear-gradient(135deg, var(--primary-dark), var(--accent-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loyalty-hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(225, 195, 0, 0.3);
+        }
+
+        .loyalty-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .membership-tiers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .tier-card {
+            background: var(--text-light);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .tier-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .tier-card.bronze {
+            border-color: #CD7F32;
+            background: linear-gradient(135deg, var(--text-light), rgba(205, 127, 50, 0.1));
+        }
+
+        .tier-card.silver {
+            border-color: #C0C0C0;
+            background: linear-gradient(135deg, var(--text-light), rgba(192, 192, 192, 0.1));
+        }
+
+        .tier-card.gold {
+            border-color: var(--gold);
+            background: linear-gradient(135deg, var(--text-light), rgba(225, 195, 0, 0.1));
+            transform: scale(1.05);
+        }
+
+        .tier-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--text-light);
+        }
+
+        .tier-card.bronze .tier-icon {
+            background: linear-gradient(135deg, #CD7F32, #B87333);
+        }
+
+        .tier-card.silver .tier-icon {
+            background: linear-gradient(135deg, #C0C0C0, #A8A8A8);
+        }
+
+        .tier-card.gold .tier-icon {
+            background: linear-gradient(135deg, var(--gold), var(--khaki-orange));
+            box-shadow: 0 8px 25px rgba(225, 195, 0, 0.3);
+        }
+
+        .tier-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .tier-points {
+            font-size: 1.2rem;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .tier-benefits {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+
+        .tier-benefits li {
+            padding: 0.5rem 0;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tier-benefits li::before {
+            content: '✓';
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        .points-tracker {
+            background: var(--text-light);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--soft-shadow);
+        }
+
+        .points-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .current-points {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-shadow: 0 2px 10px rgba(225, 195, 0, 0.3);
+        }
+
+        .points-progress {
+            background: var(--light-pink);
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .points-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold), var(--khaki-orange));
+            border-radius: 15px;
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 1rem;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .rewards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .reward-card {
+            background: var(--text-light);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--soft-shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .reward-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .reward-image {
+            height: 150px;
+            background: linear-gradient(135deg, var(--gold), var(--khaki-orange));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--text-light);
+        }
+
+        .reward-content {
+            padding: 1.5rem;
+        }
+
+        .reward-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .reward-points {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .reward-description {
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .reward-status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .reward-status.available {
+            background: var(--soft-blush);
+            color: var(--primary-dark);
+        }
+
+        .reward-status.locked {
+            background: var(--text-dark);
+            color: var(--text-light);
+        }
+
+        .activity-feed {
+            background: var(--text-light);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--soft-shadow);
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--light-pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        .activity-details {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .activity-date {
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .activity-points {
+            font-weight: 700;
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+
+        .referral-section {
+            background: linear-gradient(135deg, var(--primary-dark), var(--accent-dark));
+            color: var(--text-light);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .referral-code {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: inline-block;
+            margin: 1rem 0;
+        }
+
+        .copy-btn {
+            background: var(--gold);
+            color: var(--text-dark);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-left: 1rem;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(225, 195, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .membership-tiers {
+                grid-template-columns: 1fr;
+            }
+            
+            .tier-card.gold {
+                transform: scale(1);
+            }
+            
+            .rewards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="page-transition">
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <h2>Luxe Beauty</h2>
+            </div>
+            <div class="loading-bar"></div>
+            <p>Loading your rewards...</p>
+        </div>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" class="nav-logo-link">
+                    <h2>Luxe Beauty</h2>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="gallery-enhanced.html" class="nav-link">Gallery</a></li>
+                <li><a href="team-enhanced.html" class="nav-link">Team</a></li>
+                <li><a href="booking.html" class="nav-link">Booking</a></li>
+                <li><a href="virtual-tryon.html" class="nav-link">Virtual Try-On</a></li>
+                <li><a href="skin-analysis.html" class="nav-link">Skin Analysis</a></li>
+                <li><a href="loyalty.html" class="nav-link active">Rewards</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Enhanced Floating Action Buttons -->
+    <div class="floating-actions">
+        <a href="https://wa.me/1234567890?text=Hi! I'd like to know more about the loyalty program" class="float-btn whatsapp" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <span>WhatsApp</span>
+        </a>
+        <a href="tel:+1234567890" class="float-btn call">
+            <i class="fas fa-phone"></i>
+            <span>Call Now</span>
+        </a>
+        <a href="booking.html" class="float-btn book">
+            <i class="fas fa-calendar-check"></i>
+            <span>Book Now</span>
+        </a>
+    </div>
+
+    <!-- Loyalty Hero -->
+    <section class="loyalty-hero">
+        <div class="hero-content">
+            <h1>Luxe Rewards Club</h1>
+            <p>Earn points with every visit and unlock exclusive benefits</p>
+        </div>
+    </section>
+
+    <!-- Points Tracker -->
+    <section class="points-tracker">
+        <div class="loyalty-container">
+            <div class="points-header">
+                <div>
+                    <h2>Your Points Balance</h2>
+                    <p>Keep earning to unlock amazing rewards!</p>
+                </div>
+                <div class="current-points">2,450</div>
+            </div>
+            <div class="points-progress">
+                <div class="points-progress-bar" style="width: 65%">
+                    65% to Gold Tier
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; color: var(--text-dark);">
+                <span>Bronze (0 points)</span>
+                <span>Silver (1,000 points)</span>
+                <span>Gold (3,000 points)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Tiers -->
+    <section class="membership-tiers">
+        <div class="loyalty-container">
+            <h2 class="section-title">Membership Tiers</h2>
+            <div class="membership-tiers">
+                <!-- Bronze Tier -->
+                <div class="tier-card bronze">
+                    <div class="tier-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3 class="tier-name">Bronze Member</h3>
+                    <div class="tier-points">0 - 999 Points</div>
+                    <ul class="tier-benefits">
+                        <li>5% off all services</li>
+                        <li>1 point per $1 spent</li>
+                        <li>Birthday gift</li>
+                        <li>Early access to promotions</li>
+                    </ul>
+                    <button class="btn btn-primary">Current Tier</button>
+                </div>
+
+                <!-- Silver Tier -->
+                <div class="tier-card silver">
+                    <div class="tier-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3 class="tier-name">Silver Member</h3>
+                    <div class="tier-points">1,000 - 2,999 Points</div>
+                    <ul class="tier-benefits">
+                        <li>10% off all services</li>
+                        <li>1.5 points per $1 spent</li>
+                        <li>Free birthday treatment</li>
+                        <li>Priority booking</li>
+                        <li>Exclusive product discounts</li>
+                    </ul>
+                    <button class="btn btn-secondary">550 points to go</button>
+                </div>
+
+                <!-- Gold Tier -->
+                <div class="tier-card gold">
+                    <div class="tier-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3 class="tier-name">Gold Member</h3>
+                    <div class="tier-points">3,000+ Points</div>
+                    <ul class="tier-benefits">
+                        <li>20% off all services</li>
+                        <li>2 points per $1 spent</li>
+                        <li>Free monthly treatment</li>
+                        <li>VIP booking priority</li>
+                        <li>Exclusive events access</li>
+                        <li>Personal beauty consultant</li>
+                    </ul>
+                    <button class="btn btn-primary">550 points to go</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rewards Catalog -->
+    <section class="rewards-section">
+        <div class="loyalty-container">
+            <h2 class="section-title">Redeem Your Points</h2>
+            <div class="rewards-grid">
+                <!-- Free Haircut -->
+                <div class="reward-card">
+                    <div class="reward-image">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <div class="reward-content">
+                        <h3 class="reward-title">Free Haircut</h3>
+                        <div class="reward-points">500 Points</div>
+                        <p class="reward-description">Complimentary basic haircut with our expert stylists</p>
+                        <span class="reward-status available">Available</span>
+                    </div>
+                </div>
+
+                <!-- Skincare Treatment -->
+                <div class="reward-card">
+                    <div class="reward-image">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="reward-content">
+                        <h3 class="reward-title">Facial Treatment</h3>
+                        <div class="reward-points">800 Points</div>
+                        <p class="reward-description">60-minute luxury facial treatment</p>
+                        <span class="reward-status available">Available</span>
+                    </div>
+                </div>
+
+                <!-- Product Discount -->
+                <div class="reward-card">
+                    <div class="reward-image">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="reward-content">
+                        <h3 class="reward-title">25% Product Discount</h3>
+                        <div class="reward-points">300 Points</div>
+                        <p class="reward-description">Get 25% off on any product purchase</p>
+                        <span class="reward-status available">Available</span>
+                    </div>
+                </div>
+
+                <!-- VIP Day -->
+                <div class="reward-card">
+                    <div class="reward-image">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="reward-content">
+                        <h3 class="reward-title">VIP Spa Day</h3>
+                        <div class="reward-points">2000 Points</div>
+                        <p class="reward-description">Full day of spa treatments and lunch</p>
+                        <span class="reward-status locked">Locked</span>
+                    </div>
+                </div>
+
+                <!-- Gift Card -->
+                <div class="reward-card">
+                    <div class="reward-image">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <div class="reward-content">
+                        <h3 class="reward-title">$50 Gift Card</h3>
+                        <div class="reward-points">1000 Points</div>
+                        <p class="reward-description">Gift card for you or a friend</p>
+                        <span class="reward-status locked">Locked</span>
+                    </div>
+                </div>
+
+                <!-- Anniversary Special -->
+                <div class="reward-card">
+                    <div class="reward-image">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="reward-content">
+                        <h3 class="reward-title">Anniversary Package</h3>
+                        <div class="reward-points">1500 Points</div>
+                        <p class="reward-description">Special couple's treatment package</p>
+                        <span class="reward-status locked">Locked</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activity Feed -->
+    <section class="activity-section">
+        <div class="loyalty-container">
+            <h2 class="section-title">Recent Activity</h2>
+            <div class="activity-feed">
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <div class="activity-details">
+                        <div class="activity-title">Hair Styling Service</div>
+                        <div class="activity-date">2 days ago</div>
+                    </div>
+                    <div class="activity-points">+89 pts</div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>
+                    <div class="activity-details">
+                        <div class="activity-title">Birthday Bonus</div>
+                        <div class="activity-date">1 week ago</div>
+                    </div>
+                    <div class="activity-points">+100 pts</div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="activity-details">
+                        <div class="activity-title">Facial Treatment</div>
+                        <div class="activity-date">2 weeks ago</div>
+                    </div>
+                    <div class="activity-points">+129 pts</div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <div class="activity-details">
+                        <div class="activity-title">Friend Referral</div>
+                        <div class="activity-date">3 weeks ago</div>
+                    </div>
+                    <div class="activity-points">+200 pts</div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="activity-details">
+                        <div class="activity-title">Product Purchase</div>
+                        <div class="activity-date">1 month ago</div>
+                    </div>
+                    <div class="activity-points">+45 pts</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Referral Section -->
+    <section class="referral-section">
+        <div class="loyalty-container">
+            <h2>Refer Friends & Earn More!</h2>
+            <p>Invite your friends to join Luxe Beauty and earn 200 points for each successful referral</p>
+            <div class="referral-code">LUXE2024</div>
+            <button class="copy-btn" onclick="copyReferralCode()">Copy Code</button>
+            <p style="margin-top: 1rem; opacity: 0.9;">Your friends get 15% off their first service!</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Luxe Beauty Salon & Spa</h3>
+                    <p>Enhancing your natural beauty with premium care</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="gallery-enhanced.html">Gallery</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Beauty Street, Luxury District</p>
+                    <p><i class="fas fa-phone"></i> +1 (234) 567-890</p>
+                    <p><i class="fas fa-envelope"></i> info@luxebeauty.com</p>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Luxe Beauty Salon & Spa. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Loyalty Program JavaScript
+        let currentPoints = 2450;
+        let userTier = 'bronze';
+
+        // Initialize loyalty program
+        function initLoyaltyProgram() {
+            updatePointsDisplay();
+            setupRewardInteractions();
+            animatePointsProgress();
+        }
+
+        // Update points display
+        function updatePointsDisplay() {
+            document.querySelector('.current-points').textContent = currentPoints.toLocaleString();
+            
+            // Update progress bar
+            const progress = calculateProgress();
+            const progressBar = document.querySelector('.points-progress-bar');
+            progressBar.style.width = progress + '%';
+            
+            // Update progress text
+            const nextTier = getNextTier();
+            if (nextTier) {
+                progressBar.innerHTML = `${progress}% to ${nextTier.name} Tier`;
+            } else {
+                progressBar.innerHTML = 'Gold Member - Maximum Tier!';
+            }
+        }
+
+        // Calculate progress to next tier
+        function calculateProgress() {
+            const tiers = {
+                bronze: { min: 0, max: 999 },
+                silver: { min: 1000, max: 2999 },
+                gold: { min: 3000, max: Infinity }
+            };
+            
+            const currentTierData = tiers[userTier];
+            const nextTierData = getNextTierData();
+            
+            if (!nextTierData) {
+                return 100;
+            }
+            
+            const tierProgress = ((currentPoints - currentTierData.min) / (currentTierData.max - currentTierData.min)) * 100;
+            return Math.min(100, Math.max(0, tierProgress));
+        }
+
+        // Get next tier
+        function getNextTier() {
+            const tiers = {
+                bronze: { name: 'Silver', points: 1000 },
+                silver: { name: 'Gold', points: 3000 },
+                gold: { name: 'Gold', points: 3000 }
+            };
+            
+            if (currentPoints < 1000) return tiers.bronze;
+            if (currentPoints < 3000) return tiers.silver;
+            return null;
+        }
+
+        // Get next tier data
+        function getNextTierData() {
+            if (currentPoints < 1000) return { min: 1000, max: 2999 };
+            if (currentPoints < 3000) return { min: 3000, max: Infinity };
+            return null;
+        }
+
+        // Setup reward interactions
+        function setupRewardInteractions() {
+            const rewardCards = document.querySelectorAll('.reward-card');
+            
+            rewardCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const status = card.querySelector('.reward-status');
+                    const pointsText = card.querySelector('.reward-points').textContent;
+                    const pointsNeeded = parseInt(pointsText.replace(' Points', ''));
+                    
+                    if (status.classList.contains('available')) {
+                        if (currentPoints >= pointsNeeded) {
+                            redeemReward(card, pointsNeeded);
+                        } else {
+                            showInsufficientPoints(pointsNeeded);
+                        }
+                    } else {
+                        showLockedReward(pointsNeeded);
+                    }
+                });
+            });
+        }
+
+        // Redeem reward
+        function redeemReward(card, pointsNeeded) {
+            const rewardTitle = card.querySelector('.reward-title').textContent;
+            
+            if (confirm(`Are you sure you want to redeem "${rewardTitle}" for ${pointsNeeded} points?`)) {
+                currentPoints -= pointsNeeded;
+                updatePointsDisplay();
+                addActivity(`Redeemed: ${rewardTitle}`, -pointsNeeded);
+                
+                // Show success message
+                showSuccessMessage(`Successfully redeemed "${rewardTitle}"!`);
+            }
+        }
+
+        // Show insufficient points message
+        function showInsufficientPoints(pointsNeeded) {
+            const pointsShort = pointsNeeded - currentPoints;
+            showErrorMessage(`You need ${pointsShort} more points to redeem this reward.`);
+        }
+
+        // Show locked reward message
+        function showLockedReward(pointsNeeded) {
+            showErrorMessage(`This reward requires ${pointsNeeded} points. Keep earning to unlock it!`);
+        }
+
+        // Add activity
+        function addActivity(title, points) {
+            const activityFeed = document.querySelector('.activity-feed');
+            const newActivity = document.createElement('div');
+            newActivity.className = 'activity-item';
+            newActivity.style.opacity = '0';
+            
+            const icon = points > 0 ? 'fa-plus' : 'fa-minus';
+            const iconType = title.includes('Redeemed') ? 'fa-gift' : 'fa-star';
+            
+            newActivity.innerHTML = `
+                <div class="activity-icon">
+                    <i class="fas ${iconType}"></i>
+                </div>
+                <div class="activity-details">
+                    <div class="activity-title">${title}</div>
+                    <div class="activity-date">Just now</div>
+                </div>
+                <div class="activity-points">${points > 0 ? '+' : ''}${points} pts</div>
+            `;
+            
+            activityFeed.insertBefore(newActivity, activityFeed.firstChild);
+            
+            // Animate in
+            setTimeout(() => {
+                newActivity.style.transition = 'opacity 0.5s ease';
+                newActivity.style.opacity = '1';
+            }, 100);
+            
+            // Remove last activity if too many
+            const activities = activityFeed.querySelectorAll('.activity-item');
+            if (activities.length > 5) {
+                activities[activities.length - 1].remove();
+            }
+        }
+
+        // Copy referral code
+        function copyReferralCode() {
+            const referralCode = 'LUXE2024';
+            navigator.clipboard.writeText(referralCode).then(() => {
+                showSuccessMessage('Referral code copied to clipboard!');
+            });
+        }
+
+        // Show success message
+        function showSuccessMessage(message) {
+            showMessage(message, 'success');
+        }
+
+        // Show error message
+        function showErrorMessage(message) {
+            showMessage(message, 'error');
+        }
+
+        // Show message
+        function showMessage(message, type) {
+            const messageDiv = document.createElement('div');
+            messageDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                color: white;
+                font-weight: 500;
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+                max-width: 300px;
+            `;
+            
+            if (type === 'success') {
+                messageDiv.style.background = 'linear-gradient(135deg, #25D366, #128C7E)';
+            } else {
+                messageDiv.style.background = 'linear-gradient(135deg, #FF4D6D, #A01717)';
+            }
+            
+            messageDiv.textContent = message;
+            document.body.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                messageDiv.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => messageDiv.remove(), 300);
+            }, 3000);
+        }
+
+        // Animate points progress
+        function animatePointsProgress() {
+            const progressBar = document.querySelector('.points-progress-bar');
+            progressBar.style.width = '0%';
+            
+            setTimeout(() => {
+                updatePointsDisplay();
+            }, 500);
+        }
+
+        // Add CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', initLoyaltyProgram);
+
+        // Hide loading screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelector('.loading-screen').classList.add('hidden');
+            }, 1500);
+        });
+    </script>
+    <script src="script.js"></script>
+    <script src="advanced-script.js"></script>
+</body>
+</html>
